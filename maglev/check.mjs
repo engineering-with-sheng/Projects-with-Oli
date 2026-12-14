@@ -1,6 +1,6 @@
 import {balance,lift} from './physics.mjs'
 import assert from 'node:assert/strict'
-for(const mass of [83,87,98,103,107,123]){
+for(const mass of [83,87,98,103,107,109,114,123]){
   for(const offset of [0,.6]){
     const {gap,force,weight,k}=balance(mass,.16,32,offset)
     assert(gap>1&&gap<6&&Math.abs(force-weight)<1e-7)

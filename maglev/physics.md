@@ -16,11 +16,13 @@ Use SI units, t = 3 mm, w = 12.7 mm and L = 32 mm. Br = 0.16 T is an assumed eff
 |---|---:|---:|---:|
 | 83 g | 0.814 N | 0.204 N | 4.24 mm |
 | 87 g | 0.853 N | 0.213 N | 4.02 mm |
-| 98 g (estimated detailed car) | 0.961 N | 0.240 N | 3.49 mm |
-| 103 g (four riders and two crates) | 1.010 N | 0.253 N | 3.28 mm |
+| 98 g | 0.961 N | 0.240 N | 3.49 mm |
+| 103 g | 1.010 N | 0.253 N | 3.28 mm |
 | 107 g | 1.050 N | 0.262 N | 3.12 mm |
+| 109 g (estimated modular car) | 1.069 N | 0.267 N | 3.04 mm |
+| 114 g (four riders and two empty crates) | 1.118 N | 0.280 N | 2.86 mm |
 
-At 83 g the total vertical stiffness is about 0.175 N/mm. Allowing a centre of gravity 25 mm above the lift plane gives small-angle restoring stiffness k × arm² − weight × height of about 0.072 N·m/rad in roll and 0.416 N·m/rad in pitch. Run **node maglev/check.mjs** from the repo root to check both tilt directions at six masses, centred and displaced 0.6 mm. These static checks do not guarantee stability with mismatched magnets or moving loads.
+At 83 g the total vertical stiffness is about 0.175 N/mm. Allowing a centre of gravity 25 mm above the lift plane gives small-angle restoring stiffness k × arm² − weight × height of about 0.072 N·m/rad in roll and 0.416 N·m/rad in pitch. Run **node maglev/check.mjs** from the repo root to check both tilt directions at eight masses, centred and displaced 0.6 mm. These static checks do not guarantee stability with mismatched magnets or moving loads.
 
 ## Four-corner test before running
 

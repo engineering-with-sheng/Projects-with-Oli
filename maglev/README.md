@@ -17,13 +17,13 @@ The 174 mm double-ended train rides over a 600 mm T-shaped guideway. A gentle pu
 
 ## Print in millimetres as supplied
 
-Try one track section and the car before printing the full railway. Start with a 0.4 mm nozzle, 0.2 mm layers and 12–15% infill. Use two walls for the body and three for the other parts. The shell halves rest on their centre seams. Preview overhangs and use local supports inside the curved sides where needed. Clean the sliding faces and remove any elephant foot.
+Try one track section and the car before printing the full railway. Start with a 0.4 mm nozzle, 0.2 mm layers and 12–15% infill. Use two walls for the body and three for the other parts. Print the shell panels and locating keys separately with supports off. Clean the sliding faces and remove any elephant foot.
 
 | Parts | Quantity | Assembly orientation |
 |---|---:|---|
 | [T guideway](track.stl) | 4 | Turn broad face up |
 | [Frame](frame.stl) and [keepers](keeper.stl) | 1 + 2 | Skirts downward, keepers underneath |
-| [Port](port.stl) and [starboard](starboard.stl) | 1 each | Join at roof centre |
+| [Modular shell](body.md) | 9 pieces | Two walls, one roof, two noses, two windshields and two keys |
 | [Cabin, doors, passengers and crates](body.md) | 1 set | Follow the body print list |
 | [Platform](platform.stl) | 1 | Solid deck up |
 | [Pivot](pivot.stl), [lever](lever.stl), [buffer](buffer.stl) | 2 each | Nut recess down, wide grip towards operator |

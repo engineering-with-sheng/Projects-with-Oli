@@ -12,6 +12,8 @@ def save(name,m):
     mesh=m.to_mesh()
     t=trimesh.Trimesh(mesh.vert_properties[:,:3],mesh.tri_verts)
     assert t.is_volume and t.body_count==1
+    bad=(t.face_normals[:,2]<-.708)&(t.triangles_center[:,2]>.001)
+    assert t.area_faces[bad].sum()<.001 and abs(t.bounds[0,2])<.001, name
     print(name,t.extents.round(2),round(t.volume*.00124,1),'g solid PLA')
     t.export(out/(name+'.stl'))
 
@@ -29,51 +31,59 @@ for x in (-78,78):
     frame-=box(x-2.85,-3.35,-1,5.7,6.7,4)
 save('frame',frame.rotate((180,0,0)).translate((0,0,1.6)))
 save('keeper',box(0,0,0,144,9,2))
-# Double-ended shell. Loft rounded sections and hollow out the underside.
-# Print each half resting on the centre plane.
-def skin(inset):
-    parts=[]
-    for x,w,h in [(0,33.5,31),(22,33.4,30.6),(38,32.9,29),(50,32,26),
-                  (61,30,21),(70,27,16),(77,23,12),(83,18,9),(87,13,7.8)]:
-        for sign in (-1,1):
-            xx=sign*x*(1-inset/87)
-            for theta in np.linspace(0,np.pi/2,15):
-                y=(w-inset)*np.cos(theta)**.76
-                z=1.6+(h-inset)*np.sin(theta)**.9
-                for side in (-1,1):
-                    parts.append((xx,side*y,z))
-            parts.extend([(xx,w-inset,1.6-inset),(xx,inset-w,1.6-inset)])
-    return M.hull_points(np.array(parts))
-shell=skin(0)-skin(1.2)
-# Reinforce shell tips where the padded gates meet them.
-for x in (-87,85):
-    shell+=box(x,-10,1.6,2,20,7.2)
-# Hollow door vestibules blend into both sides of the curved shell.
-# Positive Y cassette, mirrored by rotation at the other side.
+# Seven outer panels and two removable keys. Both ends use identical STLs.
+from math import atan2,degrees
 def rim(w,y,z,depth,h,inw,inz,inh):
     return box(-w/2,y,z,w,depth,h)-box(-inw/2,y-1,inz,inw,depth+2,inh)
+def hull(points):
+    return M.hull_points(np.array(points,dtype=float))
+wall=rim(100,32,1.6,1.6,24,24,4.6,18)
+for side in (-1,1):
+    for x in (31,40.5):
+        pane=M.batch_hull([box(x,31,11,8,4,8),box(x+1.5,31,9.5,5,4,11)])
+        wall-=pane if side>0 else pane.mirror((1,0,0))
+    for z in (4,6.4):
+        wall+=box(30 if side>0 else -49,33.4,z,19,.9,1)
+save('wall',wall.translate((0,-32,0)).rotate((90,0,0)))
+roof=box(-50,-33.6,25.6,100,67.2,1.6)
+for x in (-34,34):
+    for dx in range(-8,9,4):
+        roof-=box(x+dx-1,-10,25,2,20,4)
+for y in (-27,-23,23,27):
+    roof+=M.batch_hull([box(-47,y-1,27,94,2,.2),box(-38,y-.6,28,76,1.2,.6)])
+roof+=M.batch_hull([box(-21,-10,27,42,20,.2),box(-17,-8,28.8,34,16,.4)])
+save('roof',roof.translate((0,0,-25.6)))
+# Vertical cheek walls and open-topped floor. No ceiling to bridge.
+def wedge(inset):
+    return hull([(x,sign*(w-inset),z) for x,w,h in [(50,33.6,25.6),(87,14,8.6)]
+                 for sign in (-1,1) for z in (1.6,h)])
+nose=wedge(0)-(hull([(x,sign*(33.6-(x-50)*19.6/37-1.9),z)
+                     for x in (49,85.4) for sign in (-1,1) for z in (0,30)]))
+nose+=wedge(0)^box(56,-35,1.6,31,70,1.4)
+nose-=box(75.3,-3.2,0,5.4,6.4,5)
+save('nose',nose.translate((-50,0,-1.6)))
+key=box(74,-4.5,3,8,9,1.2)+box(75.5,-3,.2,5,6,3)
+save('key',key.translate((-78,0,-4.2)).rotate((180,0,0)))
+angle=degrees(atan2(17,37))
+# Clip the roof of the cab between two parallel planes, then lay it flat.
+lid=box(-1,-36,0,46,72,1.6).rotate((0,angle,0)).translate((50,0,25.6))
+lid=lid ^ hull([(x,sign*w,z) for x,w in ((50,33.6),(87,14))
+                 for sign in (-1,1) for z in (0,30)])
+flat=lid.translate((-50,0,-25.6)).rotate((0,-angle,0))
+for side in (-1,1):
+    pane=hull([(x,side*y,z) for x,y in [(5,1.6),(5,23),(24,13),(26,1.6)] for z in (-1,3)])
+    flat-=pane
+    for x in (30,33,36):
+        flat-=box(x,3 if side>0 else -12,-1,1.5,9,4)
+    flat+=box(3,25 if side>0 else -28,1.4,5,3,.8)
+save('windshield',flat)
+lid=flat.rotate((0,angle,0)).translate((50,0,25.6))
+shell=roof
 for turn in (0,180):
-    # Only retain the part of the surround outside the hollow interior
-    fairing=rim(58,16,1.6,17.6,24,54,3.6,20)-skin(1.2)
-    shell+=fairing.rotate((0,0,turn))
-    shell+=box(-29,32.4,1.6,58,1.2,24).rotate((0,0,turn))
-    shell-=box(-12,15,4.6,24,25,18).rotate((0,0,turn))
-    # Cut real cabin windows, a split wraparound windshield and nose grilles.
-    for x in (32,44,56):
-        pane=M.batch_hull([box(x,8,10,10,32,5),box(x+1.5,8,8.5,7,32,8)])
-        shell-=pane.rotate((0,0,turn))
-        shell-=pane.mirror((0,1,0)).rotate((0,0,turn))
-    for y in (-14,1.5):
-        shell-=box(55,y,10,18,12.5,30).rotate((0,0,turn))
-    for y in (-9,3):
-        shell-=box(82,y,4.5,6,6,2).rotate((0,0,turn))
-    for j in range(5):
-        shell-=box(31+3.2*j,-9,25,1.6,18,12).rotate((0,0,turn))
-# Registration tongues under the cab tips locate the removable shell.
-outer=skin(0)
-for x in (-78,78):
-    tab=box(x-2.5,-3,.2,5,6,14)
-    shell+=(tab ^ outer)+box(x-2.5,-3,.2,5,6,2)
+    for panel in (wall,nose,key,lid):
+        part=panel.rotate((0,0,turn))
+        assert (shell ^ part).volume()<1e-5
+        shell+=part
 # Sliding doors sandwich between a spacer and a narrow, overlapping cover.
 spacer=rim(58,33.6,1.6,2,24,54,3.6,20)
 cover=rim(58,35.6,1.6,1.2,24,54,5.4,16.4)
@@ -101,7 +111,7 @@ for x in (-20,20):
             chair+=box(x-6,y+dy,4,12,1.2,3)
         rest=x-6 if x<0 else x+4.8
         chair+=box(rest,y-4,12.8,1.2,8,2.4)
-        chair-=box(rest-1,y-3,10,4,6,1.6)
+        chair-=box(rest-1,y-1.5,12.5,4,3,4)
         cabin+=chair
 # Raised tread strips at both vestibules
 for side in (-1,1):
@@ -112,12 +122,13 @@ for x in (-43,43):
     cabin+=box(x-11,-12,1,22,24,4)-box(x-9.6,-10.6,0,19.2,21.2,6)
 # Ribbed, open cargo baskets with hand holes.
 crate=box(-9,-10,0,18,20,11)-box(-7.8,-8.8,1.2,15.6,17.6,11)
-crate-=box(-4,-12,6,8,24,3)
+crate-=box(-4,-12,6,8,24,7)
 for y in (-6,0,6):
-    crate-=box(-11,y-1.5,3,22,3,5)
+    crate-=box(-11,y-1.5,3,22,3,10)
 person=cyl(0,0,0,2,4)+cyl(0,0,1.8,7,3)
-person+=M.sphere(3.25,quality=24).translate((0,0,11))
-for x in (-3.1,3.1):
+person+=M.cylinder(2,2,3.25,quality=32).translate((0,0,8))
+person+=M.sphere(3.25,quality=32).translate((0,0,10))
+for x in (-3,3):
     person+=cyl(x,0,2,5.5,1)
 for name,m in [('cabin',cabin),('passenger',person),('crate',crate)]:
     save(name,m)
@@ -133,11 +144,9 @@ for turn in (0,180):
     shellCassette=(spacer+cover).rotate((0,0,turn))
     assert (shellCassette ^ shell).volume()<1e-5
 
-for name,sign in [('port',1),('starboard',-1)]:
-    half=shell ^ box(-90,0 if sign>0 else -40,0,180,40,40)
-    save(name,half.rotate((sign*90,0,0)))
 # Sturdy overhead gates and independent backup stops.
 base=box(-25,-25,0,50,50,28)-bore(0,0,2.25)-bore(0,0,5,6)
+base-=M.cylinder(3,5,2.25,quality=48).translate((0,0,5))
 for x,y in [(0,-18),(-18,0),(18,0)]:
     base-=bore(x,y,2.4)
 save('pivot',base)

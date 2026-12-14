@@ -10,8 +10,11 @@ import {STLLoader} from 'three/addons/loaders/STLLoader.js'
 import rail from '../../maglev/track.stl?url'
 import {balance} from '../../maglev/physics.mjs'
 import frame from '../../maglev/frame.stl?url'
-import port from '../../maglev/port.stl?url'
-import star from '../../maglev/starboard.stl?url'
+import wallFile from '../../maglev/wall.stl?url'
+import noseFile from '../../maglev/nose.stl?url'
+import roofFile from '../../maglev/roof.stl?url'
+import keyFile from '../../maglev/key.stl?url'
+import windshieldFile from '../../maglev/windshield.stl?url'
 import keeper from '../../maglev/keeper.stl?url'
 import buffer from '../../maglev/buffer.stl?url'
 import deck from '../../maglev/platform.stl?url'
@@ -48,10 +51,15 @@ const box=(...dims)=>new T.BoxGeometry(...dims)
 
 async function start(){
   const loader=new STLLoader()
-  const [track,carrier,left,right,shoe,stop,platform,pivot,arm]=await Promise.all(
-    [rail,frame,port,star,keeper,buffer,deck,base,lever].map(url=>loader.loadAsync(url)))
+  const [track,carrier,shoe,stop,platform,pivot,arm]=await Promise.all(
+    [rail,frame,keeper,buffer,deck,base,lever].map(url=>loader.loadAsync(url)))
   const [panel,shim,rim,figure,basket,seats]=await Promise.all(
     [doorFile,spacerFile,bezelFile,passengerFile,crateFile,cabinFile].map(url=>loader.loadAsync(url)))
+  const [wall,nose,roof,key,windshield]=await Promise.all(
+    [wallFile,noseFile,roofFile,keyFile,windshieldFile].map(url=>loader.loadAsync(url)))
+  wall.rotateX(-Math.PI/2)
+  key.rotateX(Math.PI)
+  windshield.rotateY(Math.atan2(17,37))
   const pla=0xdbe1e9, doors=[], bins=[]
   const interior=new T.Group()
   train.add(interior)
@@ -66,17 +74,26 @@ async function start(){
   const line=add(scene,box(126,3,.5),0xffce4a,-172,-44,25)
   const chassis=add(train,carrier,pla,0,0,1.6)
   chassis.rotation.x=Math.PI
+  const assemblies=[]
+  function register(obj,dx,dy,dz){
+    assemblies.push({obj,home:obj.position.clone(),delta:new T.Vector3(dx,dy,dz)})
+    shells.push(obj)
+    return obj
+  }
+  register(add(train,roof,pla,0,0,25.6),0,0,104)
   for(const s of [-1,1]){
+    const end=s<0?Math.PI:0
+    register(add(train,wall,pla,0,32*s,0),0,24*s,12).rotation.z=end
+    register(add(train,nose,pla,50*s,0,1.6),37*s,0,17).rotation.z=end
+    register(add(train,key,pla,78*s,0,4.2),37*s,0,36).rotation.z=end
+    register(add(train,windshield,pla,50*s,0,25.6),37*s,0,48).rotation.z=end
     add(scene,box(600,12.7,3),0xffad31,0,s*23,19.5)
     for(const x of [-50,50])add(train,box(32,12.7,3),0x00dfd1,x,s*23,-1.5)
     add(train,shoe,pla,-72,s>0?25.2:-34.2,-19)
-    const geo=(s>0?left:right).rotateX(-s*Math.PI/2)
-    const body=add(train,geo,pla,0,0,0)
-    shells.push(body)
     const kit=new T.Group()
     kit.rotation.z=s<0?Math.PI:0
     train.add(kit)
-    shells.push(kit)
+    register(kit,0,46*s,12)
     add(kit,shim,pla,0,33.6,0)
     add(kit,rim,pla,0,35.6,0)
     for(const sign of [-1,1]){
@@ -99,40 +116,46 @@ async function start(){
     gates.push(g)
   }
   for(let i=0;i<4;i++)riders.push(add(scene,figure,pla,0,0,0))
-  let x,v,follow,cut,aboard,inside,open,travel,loaded,last=performance.now()
-  function center(){return new T.Vector3(follow?x:0,0,22)}
+  let exploded=false,x,v,follow,cut,aboard,inside,open,travel,loaded,last=performance.now()
+  function center(){return new T.Vector3(follow?x:0,0,exploded?62:22)}
   function view(){
     camera.aspect=canvas.clientWidth/canvas.clientHeight
     renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
     camera.updateProjectionMatrix()
-    const d=follow?Math.max(268,313/camera.aspect):Math.max(550,645/camera.aspect)
+    const d=exploded?Math.max(446,520/camera.aspect):follow?Math.max(268,313/camera.aspect):Math.max(550,645/camera.aspect)
+    for(const {obj,home,delta} of assemblies)obj.position.copy(home).addScaledVector(delta,exploded?1:0)
+    el('explode').textContent=exploded?'Assemble':'Exploded view'
     orbit.target.copy(center())
-    camera.position.set(inside?.1:.42,-1,inside?2.3:cut?.48:.42).normalize().multiplyScalar(d).add(orbit.target)
+    camera.position.set(exploded?.62:inside?.1:.42,-1,exploded?.92:inside?2.3:cut?.48:.42).normalize().multiplyScalar(d).add(orbit.target)
     orbit.update()
     el('focus').textContent=follow?'Full track':'Follow train'
     el('cut').textContent=cut?'Show body':'See magnets'
     el('inside').textContent=inside?'Fit shell':'See cabin'
     shells.forEach(m=>m.visible=!cut&&!inside)
     interior.visible=!cut
-    station.visible=line.visible=!cut
+    for(const m of scene.children){
+      if(m.isMesh)m.visible=!exploded
+    }
+    station.visible=line.visible=!cut&&!exploded
     for(const m of [chassis,...rails]){
       m.material.transparent=cut;m.material.opacity=cut?.18:1
       m.material.depthWrite=!cut;m.material.needsUpdate=true
     }
   }
   window.addEventListener('resize',view)
-  el('focus').onclick=()=>{follow=!follow;view()}
-  el('cut').onclick=()=>{inside=false;cut=!cut;view()}
-  el('inside').onclick=()=>{follow=true;cut=false;inside=!inside;view()}
-  el('doors').onclick=()=>{open=!open;cut=inside=false;follow=true;view()}
-  el('crates').onclick=()=>{loaded=!loaded;inside=true;cut=false;follow=true;view()}
+  el('explode').onclick=()=>{exploded=!exploded;inside=cut=false;follow=true;view()}
+  el('focus').onclick=()=>{exploded=false;follow=!follow;view()}
+  el('cut').onclick=()=>{exploded=false;inside=false;cut=!cut;view()}
+  el('inside').onclick=()=>{exploded=false;follow=true;cut=false;inside=!inside;view()}
+  el('doors').onclick=()=>{exploded=false;open=!open;cut=inside=false;follow=true;view()}
+  el('crates').onclick=()=>{exploded=false;loaded=!loaded;inside=true;cut=false;follow=true;view()}
   function reset(){
-    x=-172;v=0;aboard=cut=inside=open=loaded=false;travel=0;follow=true
+    x=-172;v=0;exploded=aboard=cut=inside=open=loaded=false;travel=0;follow=true
     for(const g of gates){g.open=false;g.t=0}
-    el('load').value=0;el('br').value=160;el('mass').value=98;el('poles').selectedIndex=0;view()
+    el('load').value=0;el('br').value=160;el('mass').value=109;el('poles').selectedIndex=0;view()
   }
   el('reset').onclick=reset
-  el('board').onclick=()=>{aboard=!aboard;inside=true;cut=false;follow=true;view()}
+  el('board').onclick=()=>{exploded=false;aboard=!aboard;inside=true;cut=false;follow=true;view()}
   const grams=()=>Number(el('mass').value)+Number(el('load').value)+(aboard?2:0)+(loaded?3:0)
   for(const s of [-1,1])el(s<0?'back':'push').onclick=()=>{v=s*Math.min(400,295*83/grams())}
   reset()
@@ -147,7 +170,7 @@ async function start(){
     for(const g of gates){
       g.t=T.MathUtils.clamp(g.t+(g.open?1:-1)*dt*2.8,0,1)
       g.gate.rotation.z=-g.s*g.t*Math.PI/2
-      g.pin.visible=g.t===0||g.t===1
+      g.pin.visible=!exploded&&(g.t===0||g.t===1)
       g.pin.position.set(264*g.s+(g.t?18*g.s:0),g.t?-64:-82,38)
       g.button.disabled=(g.t>0&&g.t<1)||x*g.s>172||(v*g.s>0&&x*g.s>15)
       g.button.textContent=(g.open?'Close ':'Open ')+(g.s<0?'left':'right')
@@ -162,7 +185,7 @@ async function start(){
     bins.forEach(m=>m.visible=loaded)
     train.position.set(x,0,24+gap)
     riders.forEach((p,i)=>{
-      p.visible=!cut
+      p.visible=!cut&&(!exploded||aboard)
       p.position.set(aboard?x+(i<2?-20:20):-172+(i-1.5)*19,aboard?(i%2?-12:12):-62,aboard?train.position.z+4:25)
     })
     if(follow){camera.position.add(center().sub(orbit.target));orbit.target.copy(center());orbit.update()}
@@ -174,9 +197,10 @@ async function start(){
     el('speed').textContent=Math.round(Math.abs(v)/10)+' cm/s'
     el('forces').textContent=attract?'Opposite poles pull the car down.':
       'Lift '+b.force.toFixed(3)+' N · Weight '+b.weight.toFixed(3)+' N · '+(free?'Each pad '+(b.force/4).toFixed(3)+' N':'Contact load '+Math.abs(b.force-b.weight).toFixed(3)+' N')
-    const movingGate=open||travel>0||gates.some(g=>g.t>0&&g.t<1)
+    const movingGate=exploded||open||travel>0||gates.some(g=>g.t>0&&g.t<1)
     el('push').disabled=!free||x===hi||movingGate
     el('back').disabled=!free||x===lo||movingGate
+    el('explode').disabled=!!v
     el('doors').disabled=!docked||(travel>0&&travel<1)
     el('doors').textContent=open?'Close doors':'Open doors'
     el('west').disabled||=open||travel>0
