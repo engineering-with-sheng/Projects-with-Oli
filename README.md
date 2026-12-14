@@ -10,3 +10,4 @@ Each project gets its own folder with its files, notes and anything else we make
 | --- | --- |
 | [Robot Sim](robot-sim/) | A hexapod robot with swappable attachments that we're building for real, plus a browser simulator of its digital twin (now with a flyable Duct92 drone and hoop course). Drive it like a video game and battle a bot-controlled hexapod. Runs on phone, tablet and PC. **[Play it in your browser](https://engineering-with-sheng.github.io/Projects-with-Oli/)** |
 | [Duct92 Drone](drone/) | A palm-sized indoor quadcopter with ducted, guarded props, flown with a handheld radio. One-piece 3D-printed frame, off-the-shelf electronics (about $102), with Fusion CAD, engineering drawings, wiring harness, Betaflight/EdgeTX setup and a build guide. |
+| [Oliver Express](maglev/) | 3D-print a guided magnetic train and experiment with cargo and polarity. **[Try the maglev lab](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/)** |

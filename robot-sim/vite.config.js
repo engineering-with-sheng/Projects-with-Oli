@@ -41,6 +41,7 @@ export default defineConfig({
   base: './',
   plugins: [designNotebook()],
   build: {
+    rollupOptions: { input: ['index.html', 'maglev/index.html'] },
     // Safari 15+ (iPhone/iPad), Samsung Internet, Chrome, Edge, Firefox
     target: ['es2020', 'safari15', 'chrome90', 'firefox90', 'edge90'],
     chunkSizeWarningLimit: 900,

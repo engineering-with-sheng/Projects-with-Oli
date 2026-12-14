@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330">
+<rect width="840" height="330" fill="#10243a"/>
+<g fill="#fff" font-family="Arial,sans-serif">
+<text x="32" y="40" font-size="22" font-weight="bold">OLIVER EXPRESS   /   END VIEW</text>
+<path fill="#8fa8bc" d="M45 99h14v170h414V99h14v185H45zM192 270v-10h11v10M329 270v-10h11v10"/>
+<path fill="#43ced1" d="M65 65h11v130h380V65h11v141H65z"/>
+<g fill="#ffb45c"><path id="rail" d="M74 206h114v27H74zM74 242h114v27H74z"/><use href="#rail" x="270"/></g>
+<g font-size="16" text-anchor="middle" fill="#10243a" font-weight="bold"><text x="131" y="226">A</text><text x="131" y="261">A</text><text x="401" y="226">A</text><text x="401" y="261">A</text></g>
+<g font-size="17"><text x="536" y="91" fill="#43ced1">44.8 mm wide train</text><text x="536" y="125">0.6 mm side play per side</text><text x="536" y="171" fill="#ffb45c">A faces A on both rails</text><text x="536" y="198">Like poles repel</text><text x="536" y="237">Air gap varies with load</text><text x="536" y="279" fill="#afc8dc">46 mm between guides</text><text x="167" y="313">30 mm centre to centre</text></g></g></svg>

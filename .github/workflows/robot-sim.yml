@@ -3,9 +3,9 @@ name: Robot Sim
 on:
   push:
     branches: [main]
-    paths: ['robot-sim/**', '.github/workflows/robot-sim.yml']
+    paths: ['maglev/**', 'robot-sim/**', '.github/workflows/robot-sim.yml']
   pull_request:
-    paths: ['robot-sim/**']
+    paths: ['maglev/**', 'robot-sim/**']
   workflow_dispatch:
 
 permissions:
