@@ -7,7 +7,7 @@ nav,section,footer,label{display:flex;align-items:center;justify-content:space-b
 a,output,b{color:#61e5cb}a{text-decoration:none}h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.055em;margin:24px 0 10px}
 small,nav{font:bold 13px monospace;letter-spacing:.09em}article,section{background:#12283c;border:1px solid #29455b;border-radius:20px;margin:14px 0;padding:20px}
 canvas{display:block;width:100%;height:clamp(260px,42vh,500px);touch-action:none}
-button,select{background:#233f56;color:white;border:0;border-radius:10px;padding:13px;font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button,select{background:#233f56;color:white;border:0;border-radius:10px;padding:13px;font:inherit;cursor:pointer}
 #push{background:#62e6c9;color:#08212c;font-weight:bold}p,footer{color:#afc4d6;font-size:14px;line-height:1.6}input{accent-color:#62e6c9;width:110px}
 </style>
 <nav><a href="../">← SIMULATORS</a>MAGLEV LAB / 01<a href="https://github.com/engineering-with-sheng/Projects-with-Oli/tree/main/maglev">BUILD GUIDE ↗</a></nav>
@@ -17,9 +17,9 @@ button,select{background:#233f56;color:white;border:0;border-radius:10px;padding
 <canvas aria-label="3D train and guideway"></canvas>
 <footer>Drag to orbit · Pinch or scroll to zoom<button id="focus">Follow train</button></footer>
 </article>
-<section><button id="push">Push train →</button><button id="reset">Reset</button>
+<section><button id="board">Board riders</button><button id="gate">Open gate</button><button id="push">Push train →</button><button id="reset">Reset</button>
 <label>Cargo <input type="range" min="0" max="80" step="5" value="0" id="load"><output id="mass">0 g</output></label>
 <select aria-label="Facing poles" id="poles"><option>Like poles · repel</option><option>Opposite poles · attract</option></select></section>
-<p>Can you make the train touch down using cargo alone? Try flipping the poles, then look through the transparent guides to see the gap.</p>
-<p>Illustrative physics · Assumes a 45 g train and magnetic lift equivalent to 100 g at contact, halving every 2 mm. Real strips need testing. Each push adds momentum. Drag slows the train and the stops absorb its motion.</p>
+<p>Board four passengers (+4 g), open the lever gate and push. Switch to Full track. Close the gate once the train clears the station to catch it on the next lap. The yellow pin locks the lever at each end.</p>
+<p>Illustrative physics · Assumes a 45 g train and magnetic lift equivalent to 100 g at contact, halving every 2 mm. Real strips need testing. Each push adds momentum. Drag slows the train and the gate absorbs its motion.</p>
 <script type="module" src="./sim.js"></script></html>
