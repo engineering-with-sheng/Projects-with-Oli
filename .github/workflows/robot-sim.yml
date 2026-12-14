@@ -43,6 +43,7 @@ jobs:
           python-version: '3.12'
       - name: Compile the design notebook (published as notebook.html)
         run: python docs/notebook/build_notebook.py
+      - run: node ../maglev/check.mjs
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

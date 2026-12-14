@@ -1,9 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330">
-<rect width="840" height="330" fill="#10243a"/>
-<g fill="#fff" font-family="Arial,sans-serif">
-<text x="32" y="40" font-size="22" font-weight="bold">OLIVER EXPRESS   /   END VIEW</text>
-<path fill="#8fa8bc" d="M45 99h14v170h414V99h14v185H45zM192 270v-10h11v10M329 270v-10h11v10"/>
-<path fill="#43ced1" d="M65 65h11v130h380V65h11v141H65z"/>
-<g fill="#ffb45c"><path id="rail" d="M74 206h114v27H74zM74 242h114v27H74z"/><use href="#rail" x="270"/></g>
-<g font-size="16" text-anchor="middle" fill="#10243a" font-weight="bold"><text x="131" y="226">A</text><text x="131" y="261">A</text><text x="401" y="226">A</text><text x="401" y="261">A</text></g>
-<g font-size="17"><text x="536" y="91" fill="#43ced1">44.4 mm wide train</text><text x="536" y="125">0.8 mm side play per side</text><text x="536" y="171" fill="#ffb45c">A faces A on both rails</text><text x="536" y="198">Like poles repel</text><text x="536" y="237">Air gap varies with load</text><text x="536" y="279" fill="#afc8dc">46 mm between guides</text><text x="167" y="313">30 mm centre to centre</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 435" width="920" height="435">
+<rect width="920" height="435" rx="18" fill="#091829"/>
+<g font-family="Arial,sans-serif" fill="#f0f5ff">
+<text x="30" y="38" font-size="20" font-weight="bold">OLIVER EXPRESS   /   LIFT AND GUIDANCE</text>
+<g transform="translate(310 370) scale(7 -7)">
+<path d="M-18 0H18V14H32V18H-32V14H-18Z" fill="#819db8"/>
+<path d="M-34.2 9H-25.2V11H-32.6V28H32.6V11H25.2V9H34.2V29.6H-34.2Z" fill="#5970de"/>
+<path d="M-33 29.6Q-32 44 0 44T33 29.6Z" fill="#e7effa"/>
+<path fill="#ffb339" d="M-29.35 18h12.7v3h-12.7zM16.65 18h12.7v3h-12.7z"/>
+<path fill="#00d7bd" d="M-29.35 25h12.7v3h-12.7zM16.65 25h12.7v3h-12.7z"/>
+<path fill="#00d7bd" d="M-24 30h2v5h2l-3 3-3-3h2zM22 30h2v5h2l-3 3-3-3h2z"/>
+<path fill="#172d49" d="M-1 41h2v-6h2l-3-3-3 3h2z"/>
+</g>
+<g font-size="16"><text x="233" y="213">≈ 4 mm air gap</text>
+<text x="598" y="90">↓   Centred weight</text><text x="598" y="126" fill="#00d7bd">↑   Four pads on the car</text>
+<text x="598" y="162" fill="#ffb339">Two continuous magnetic rails</text>
+<text x="598" y="198">Same pole facing across each gap</text>
+<text x="598" y="246" fill="#9aabff">Side skirts limit drift and yaw</text>
+<text x="598" y="280" fill="#9aabff">Lower lips limit lift and roll</text>
+<text x="598" y="326">Guideway width   64 mm</text><text x="598" y="358">Rail spacing   46 mm on centre</text>
+<text x="34" y="409" fill="#9bb7cf">Cross section through one pad pair · schematic shell · nominal 3 mm magnets</text></g></g></svg>

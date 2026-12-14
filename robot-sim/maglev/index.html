@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oliver Express · Maglev lab</title>
+<link rel="icon" href="data:,"><title>Oliver Express · Maglev lab</title>
 <style>
 *{box-sizing:border-box}body{background:#081522;color:#ecf5fa;font:16px system-ui;margin:auto;padding:4vw;max-width:1180px}
 nav,section,footer,label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -15,11 +15,15 @@ button:disabled{opacity:.45;cursor:default}button,select{background:#233f56;colo
 <article>
 <footer><small id="state">Loading printable parts…</small><b id="gap"></b><b id="speed"></b></footer>
 <canvas aria-label="3D train and guideway"></canvas>
-<footer>Drag to orbit · Pinch or scroll to zoom<button id="focus">Follow train</button></footer>
+<footer>Drag to orbit · Pinch or scroll to zoom<button id="cut">See magnets</button><button id="focus">Follow train</button></footer>
 </article>
-<section><button id="board">Board riders</button><button id="gate">Open gate</button><button id="push">Push train →</button><button id="reset">Reset</button>
-<label>Cargo <input type="range" min="0" max="80" step="5" value="0" id="load"><output id="mass">0 g</output></label>
+<section><button id="board">Board riders</button><button id="west">Open left</button><button id="back">← Push left</button><button id="push">Push right →</button><button id="east">Open right</button><button id="reset">Reset</button></section>
+<p id="forces"></p>
+<section>
+<label>Cargo <input type="range" min="0" max="80" step="5" value="0" id="load"><output id="cargo"></output></label>
+<label>Empty car <input type="range" min="50" max="140" value="83" id="mass"><output id="empty"></output></label>
+<label>Remanence <input type="range" min="60" max="260" step="5" value="160" id="br"><output id="field"></output></label>
 <select aria-label="Facing poles" id="poles"><option>Like poles · repel</option><option>Opposite poles · attract</option></select></section>
-<p>Board four passengers (+4 g), open the lever gate and push. Switch to Full track. Close the gate once the train clears the station to catch it on the next lap. The yellow pin locks the lever at each end.</p>
-<p>Illustrative physics · Assumes a 45 g train and magnetic lift equivalent to 100 g at contact, halving every 2 mm. Real strips need testing. Each push adds momentum. Drag slows the train and the gate absorbs its motion.</p>
+<p>Board four riders (+4 g) at the left platform. Push right, then left to return. Closed gates stop the nose. Open one to coast to its backup buffer. Move clear before relocking it.</p>
+<p>See magnets reveals four turquoise pads over two gold rails. The ideal model balances centred loads at rest. It assumes uniform 3 mm magnets, ignores end effects and estimates drag. Actual gaps, rubbing and tilt require a bench test.</p>
 <script type="module" src="./sim.js"></script></html>

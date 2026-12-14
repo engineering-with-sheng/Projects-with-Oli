@@ -1,58 +1,52 @@
-# Oliver Express · circular maglev railway
+# Oliver Express · straight maglev shuttle
 
-[Run the 3D station simulator](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/) · [Cross section](section.svg) · [Rail placement template](template.svg)
+[Drive the shuttle](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/) · [Full-size magnet layout](placement.svg) · [Lift calculation](physics.md)
 
-Twelve 30° sections form a 529.2 mm outside diameter loop. The curved, open-top car follows a 240 mm radius. Like magnetic poles provide lift, side guides constrain the car and a gentle push starts it. At the platform a hand lever swings a barrier across the line. A removable pin takes the stopping load. No power, motor or electronics.
+The 174 mm double-ended train rides over a 600 mm T-shaped guideway. A gentle push sends it either way. Two hand levers catch the nose at the stops, with a fixed buffer beyond each. The platform is at the left stop. A removable streamlined shell lets Oliver put paper riders inside. This edition replaces the curved parts.
 
-**Prototype.** Try one section first. Real lift and coasting distance depend on the strips, guide friction, alignment and load. Expect to give extra pushes on curves.
+![How the guideway fits inside the train](section.svg)
 
-## Gather
+## Buy and prepare
 
-- About 400 g PLA including margin, a flat 650 × 650 mm board, thin double-sided tape for flexible magnets and PLA, thin clear packing tape, ruler, string, scissors, marker and paper.
-- At least 3.4 m of **single-pole-per-face maglev strip**, 12.7 mm wide and about 3 mm thick. Two [10 ft rolls](https://www.ebay.com/itm/318886801289) allow for spares. [Bulk classroom example](https://rochestermagnet.com/shop/science-projects/120-x-0-500-x-100-plain-mc-detail/). Confirm dimensions and shipping. Ask for north on one broad face and south on the other. Multipole fridge tape may lock together.
-- One M4 × 25 mm pan-head screw, M4 washer under the head, standard M4 hex nut and one M4 × 20 mm pan-head screw as a removable drop pin. Prefer nylon hardware near magnets. Colour the pin head yellow.
-- Adult handles cutting, assembly and the loose pin. Keep magnets, offcuts and small parts away from young children and pets. Inspect bonds before use. Keep fingers out of the lever sweep.
+- One 10 ft roll of **12.7 × 3 mm flexible maglev strip, uniformly magnetized through its thickness**. Ask for north on one whole face and south on the other. Check dimensions and polarity before buying. [Small-roll example](https://www.ebay.com/itm/318886801289) · [Classroom bulk example](https://rochestermagnet.com/shop/science-projects/120-x-0-500-x-100-plain-mc-detail/). Alternating-pole fridge tape can stick or lock. Total length used is 1,328 mm.
+- PLA, a flat 720 × 260 mm board, thin double-sided adhesive film compatible with flexible magnets, plastic glue for PLA, clear tape, paper, ruler, marker, scissors and kitchen scale. Optional blue and black vinyl tape for the livery.
+- Two M4 × 35 mm pan-head screws, two thin washers and two standard M4 hex nuts for the pivots. Two M4 × 20 mm pan-head screws serve as loose locking pins. Nylon hardware avoids magnetic attraction.
+- An adult handles cutting, bonding, small fasteners and magnets. Secure the pads, inspect them before use and keep magnets and small parts away from young children and pets. Keep fingers clear of the gates.
 
-## Print flat as supplied
+## Print in millimetres as supplied
 
-Use PLA, 0.4 mm nozzle, 0.2 mm layers, three walls, 15% infill, no supports. Smooth any brim or sharp seam. Print one car and one section before committing to the loop.
+Try one track section and the car before printing the full railway. Start with a 0.4 mm nozzle, 0.2 mm layers and 12–15% infill. Use two walls for the body and three for the other parts. The shell halves rest on their centre seams. Preview overhangs and use local supports inside the curved sides where needed. Clean the sliding faces and remove any elephant foot.
 
-| Part | Total | Placement |
+| Parts | Quantity | Assembly orientation |
 |---|---:|---|
-| [Curved guideway](track.stl) | 12 | Walls up |
-| [Curved train](oliver-express.stl) | 1 | Windows up |
-| [Boarding platform](platform.stl) | 1 | Flip after printing so the solid deck faces up |
-| [Pivot block](pivot.stl) | 1 | Large nut recess underneath |
-| [Lever and gate](lever.stl) | 1 | Wide grip outside the circle |
+| [T guideway](track.stl) | 4 | Turn broad face up |
+| [Frame](frame.stl) and [keepers](keeper.stl) | 1 + 2 | Skirts downward, keepers underneath |
+| [Port](port.stl) and [starboard](starboard.stl) | 1 each | Join at roof centre |
+| [Platform](platform.stl) | 1 | Solid deck up |
+| [Pivot](pivot.stl), [lever](lever.stl), [buffer](buffer.stl) | 2 each | Nut recess down, wide grip towards operator |
 
-## Fit the magnets
+## Build the suspension first
 
-1. Flatten the roll and label the same broad face A before cutting. Check that A repels A across rolls. All pieces have A visible after bonding, including on the upside-down car.
-2. Print [the template](template.svg) at actual size on A4. Check the scale bar. Cut rectangles across the strip. Short straight tiles follow the curve without twisting. Use the same thickness of adhesive throughout.
+1. Label one broad face A before cutting. Cut two **600 mm** continuous strips and four **32 mm** pads. Check that A repels A. Use the [A4 layout](placement.svg) at actual size. Verify the scale bar.
+2. Set the frame upside down. Centre the four pads 50 mm fore and aft of the car centre and 23 mm to either side. Bond the unmarked backs with equal adhesive thickness. Keep A exposed. Add a thin retaining tape over the pads. Avoid overlaps on the working faces.
+3. Glue one keeper flat to the foot of each 144 mm skirt, flush with the outside face and extending inward. Let cure. The result wraps underneath the track flange. Slide it onto the bare guideway **from the end**. Check free movement. The nominal clearance is 0.6 mm per side. Add thin smooth tape to the vertical rubbing faces only if needed. Maintain clearance at all seams.
+4. For a one-section test, support the long strips with spare flat material at the same height on either side. Temporarily tape them A up across the guideway, centres 9 mm from each outer edge. Slide the frame on. Fit the body before judging the gap. An empty frame can press against the keepers.
+5. Glue the shell halves to each other along the roof seam. Keep the shell removable using two small matching tabs of clear tape on the sides. Add a dark canopy, blue edging, a silver-white body and a black window band. Cover the floor openings with a light paper insert. Keep riders and any trim weights low and centred.
+6. Check the [four-corner test](physics.md) before proceeding. Align four guideways against a straightedge on the board, fix the feet securely and bond both long strips across all joints. Slide the train on before mounting the buffers.
 
-| Location | Inner rail, 225 mm radius | Outer rail, 255 mm radius |
-|---|---|---|
-| Each section | 5 × 22 mm | 5 × 25 mm |
-| Car underside | 4 × 22 mm | 4 × 25 mm |
-| Full project | 64 × 22 mm | 64 × 25 mm |
+## Station and twin lever gates
 
-3. Centre each row 15 mm either side of the track centre. The raised ribs face the middle between rows. Each track section has a tile at its midpoint and two more each way, spaced 6° apart. The train has a joint at its midpoint. Mark centre positions with the template and bond flat. Cover each row with a thin layer of clear tape, securing edges without bunching.
-4. Lower the car onto one section. Check for daylight or slip paper between the strips. If it sticks, check polarity. If it drags, check for proud tape, twisted tiles, weak magnets or a rubbing wall. Test without passengers first.
-5. Mark the board centre. Draw the outer track edge with string at 264.6 mm. Dry-fit all twelve pieces, align the walls flush and tape to the board. Check every joint by sliding the car slowly around the loop.
+Use the board centre as the origin. Stand facing the platform. Measure x rightwards and y away from you, in mm. The beam runs from x = −300 to +300 along y = 0. Keep all mounting adhesive thin and even.
 
-## Build the station
+| Item | Location |
+|---|---|
+| Left and right pivot centres | x = −264 and +264, y = −61 |
+| Platform centre | x = −172, y = −63. Long side parallel to track |
+| Backup buffer contact faces | x = −301 and +301. Both span y = +5 to +29, feet pointing away from the track ends |
 
-Stand at the front of the board looking toward the centre. The train arrives from your left and departs to your right. Put the **middle** of one track section at six o'clock.
+1. Orient each pivot block with its three offset sockets towards you, left and right. Seat the nut in the bottom recess. Fit the 35 mm screw with washer through the lever pivot, 72 mm from its narrow tip. Adjust until free without wobble. Verify nut engagement and a flush base before bonding.
+2. To close, point the narrow end across the beam. Drop the short screw through the grip-side hole into the front socket. To open, lift the pin and turn the narrow end towards the nearest end of the line. Pin the handle in the opposite side socket. Both levers operate entirely by hand. Do not force or thread the drop pins.
+3. Test the sweep before gluing the bases. The lever underside is 28 mm above the board and the platform is 25 mm high. Clear the grip area of passengers. Fix the buffers firmly. Use gentle pushes only.
+4. With both gates closed the car centre travels 344 mm between stops. Board at the left, push right and push back from the right. A closed gate behind the train allows departure. Open a gate to reach the backup buffer. Return the car inside the stop before closing it. There is no automatic propulsion.
 
-1. Place the pivot block on that six o'clock radius, centre 292 mm from the board centre. Leave 2.4 mm between the block and guide at the closest point. The two small offset holes face you and your left respectively.
-2. Fit the nut into the recess under the block. Pass the 25 mm screw through the washer, the lever's central pivot hole (72 mm from the narrow tip) and the block. Engage the nut. Adjust until it turns freely with little wobble. Check the screw stays flush with or recessed into the bottom of the block and the nut stays seated. Secure the block firmly with thin double-sided tape.
-3. **Closed** — point the narrow arm toward the circle centre. Drop the 20 mm screw through the handle hole into the front socket. Do not thread it in. The gate underside is 20 mm above the board and clears the 18.6 mm guides. Check the train nose contacts the arm.
-4. **Open** — remove the pin and move the grip left through a quarter turn. The barrier swings right, clear of the line. Drop the pin into the left socket. If holes are tight, clear print burrs before use. Check both positions before running.
-5. Tape the platform outside the track on the arrival side, with its curved inner edge about 1.4 mm from the guide. Leave about 5 mm between its right end and the block. Add a yellow paper line along the platform edge. Fold four small paper passengers and place them on the deck.
-6. With the gate locked closed, set the car against it. Lift the passengers into the open top, distributing weight evenly. Open and pin the lever, then gently push. Wait until the car is well clear before closing and pinning the gate for its return. Never swing it into a moving train.
-
-## Oliver's experiment
-
-Try zero, two and four passengers. Record the gap in paper layers and the number of pushes per lap. Which change helps more, smoothing a joint or reducing weight?
-
-The simulator uses the printable models and an illustrative lift curve. It assumes four riders add 4 g. Real paper passengers may weigh less. Regenerate the meshes and template with Python, manifold3d, numpy and trimesh by running design.py. [Simulator source](../robot-sim/maglev/)
+The simulator loads these STLs. Its magnet view exposes the four pads. Blue and dark glazing are surface colours to apply after printing. Regenerate all meshes with Python, manifold3d, numpy and trimesh by running design.py. It also checks gate sweeps and stops. The physical build has not been tested.
