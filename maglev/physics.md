@@ -4,35 +4,25 @@
 
 ## Force and moment balance
 
-Four equal pads act at x = ±50 mm and y = ±23 mm. For a centred load the opposing moments cancel. A lower corner has a smaller gap, which increases its upward force. Both pitch and roll have restoring moments in this model. The magnetic field alone cannot be relied on to centre the train laterally. If it drifts, one skirt supplies a reaction force. Long skirts also constrain yaw. Keeper lips overlap the flange by 6.8 mm per side and arrest excessive rise or tipping. Side contact can add drag.
+Four equal pads act at x = ±34 mm and y = ±23 mm. For a centred load the opposing moments cancel. A lower corner has a smaller gap, which increases its upward force. Both pitch and roll have restoring moments in this model. The magnetic field alone cannot be relied on to centre the train laterally. If it drifts, one skirt supplies a reaction force. Long skirts also constrain yaw. Keeper lips overlap the flange by 6.8 mm per side and arrest excessive rise or tipping. Side contact can add drag.
 
 The simulation integrates the vertical force between uniform magnetic pole sheets across the strip width, treating the rail as infinitely long. For width w, face spacing d and lateral offset u, define F(x) = x atan(x/d) − d ln(1 + (x/d)²)/2 and S(d) = F(u+w) + F(u−w) − 2F(u). Four pads of length L give total lift
 
     4 L Br² [S(g) − 2 S(g+t) + S(g+2t)] / (2 π μ₀)
 
-Use SI units, t = 3 mm, w = 12.7 mm and L = 32 mm. Br = 0.16 T is an assumed effective remanence, not a supplier rating or a surface field measurement. The model ignores cross-rail fields, rail ends, magnetic material response, pitch during impact and friction when finding equilibrium. Bisection balances lift with weight between 0 and 7 mm. Outside that range a contact reaction is required. The simulation holds the car level and does not integrate tilt dynamics.
+Use SI units. Thickness t = 3.048 mm, width w = 12.7 mm and length L = 48 mm. The assumed effective remanence Br = 0.16 T needs calibration. The supplier gives dimensions and polarity, but no load-versus-gap measurements.
 
-| Total mass | Weight | Lift per pad | Estimated gap |
+The rail and pad cases each add 4 mm including their 0.6 mm skins. If the opposing strips sit against their backings, the face separation equals the measured **air clearance between covers plus 1.904 mm**. The frame underside floats at 26 mm plus that clearance. The keeper tops sit 17 mm below the frame, so their clearance under the flange is 5 mm minus the air gap. The static model clips at contact in either direction.
+
+| Total mass | Weight | Ideal lift per pad | Air between covers |
 |---|---:|---:|---:|
-| 83 g | 0.814 N | 0.204 N | 4.24 mm |
-| 87 g | 0.853 N | 0.213 N | 4.02 mm |
-| 98 g | 0.961 N | 0.240 N | 3.49 mm |
-| 103 g | 1.010 N | 0.253 N | 3.28 mm |
-| 107 g | 1.050 N | 0.262 N | 3.12 mm |
-| 109 g (estimated modular car) | 1.069 N | 0.267 N | 3.04 mm |
-| 114 g (four riders and two empty crates) | 1.118 N | 0.280 N | 2.86 mm |
+| 135 g | 1.324 N | 0.331 N | 2.07 mm |
+| 150 g | 1.471 N | 0.368 N | 1.60 mm |
+| 155 g | 1.521 N | 0.380 N | 1.45 mm |
+| 170 g | 1.668 N | 0.417 N | 1.07 mm |
 
-At 83 g the total vertical stiffness is about 0.175 N/mm. Allowing a centre of gravity 25 mm above the lift plane gives small-angle restoring stiffness k × arm² − weight × height of about 0.072 N·m/rad in roll and 0.416 N·m/rad in pitch. Run **node maglev/check.mjs** from the repo root to check both tilt directions at eight masses, centred and displaced 0.6 mm. These static checks do not guarantee stability with mismatched magnets or moving loads.
+Use the scale reading for the actual build. The simulator starts with 150 g for Curved and 135 g for Sharp. These are illustrative. The ideal calculation ignores cross-rail fields, impact, friction and end effects. The car is constrained level in the animation. Run node check.mjs to test the sign of small-angle restoring moments for ±0.01 radians at the four masses, centred and displaced 0.6 mm, with an assumed centre of gravity 25 mm above the lift plane. This does not guarantee stability under dynamic or off-centre loads.
 
-## Four-corner test before running
+## Four-corner test
 
-1. Weigh the assembled train including magnets, shell, adhesive and riders. Check the track is level. Keep the shell attached and use nonmagnetic paper shims of measured thickness to gauge the air gap at all four pads. Check the keeper gaps too.
-2. Target 2–5 mm of air, at least 1 mm of clearance under each flange and no more than 0.5 mm difference between corners. These are build targets. Actual available travel equals 13 mm minus both magnet thicknesses and all tape and adhesive in the gap stack. With bare 3 mm strips the upper limit is 7 mm.
-3. If one corner sits low, check for a twisted frame, mismatched pads or uneven adhesive. Move the load towards the high side. If the whole train sits low, reduce weight or lengthen all four pads equally, keeping the centres unchanged. If it rides on the keepers, shorten the pads equally or add small centred nonmagnetic weights. Recheck after each change. The simulator assumes 32 mm pads.
-4. Gently depress each end and side and release. Verify return without binding. Repeat at both stations and every joint, first empty and then loaded. If it scrapes, jams or rests on a keeper, correct it before running. Trim the simulator's effective remanence to match one measured gap and compare its prediction with a second load.
-
-| Position | Left front | Right front | Left rear | Right rear | Keeper clearance |
-|---|---|---|---|---|---|
-| Platform | | | | | |
-| Middle | | | | | |
-| Far stop | | | | | |
+Use paper shims of measured thickness at the four corners while an adult holds the two-beam line level. Target 1–3 mm air clearance with no more than 0.5 mm difference and at least 1 mm of space at the keepers. Check with and without cargo. Stop if the cases or keepers rub. Check polarity, flatness, screw projection, actual magnet size and load distribution. A material with inadequate lift needs re-evaluation before extending the line.

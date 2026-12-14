@@ -1,0 +1,28 @@
+Choose Shared plus either Curved or Sharp. Do not print both styles.
+Style parts: frame, roof, nose, windshield and wall.
+OLIVER EXPRESS  |  Print in mm, 100%, one material, supports off.
+Print gauge first. Check a 150 mm track and a 174 mm frame.
+Use the supplied rotations. Arrange as independent objects.
+Adult supervises tools and all magnets. See Oliver-Express.pdf.
+
+[ ]   1 x gauge.stl
+[ ]   4 x track.stl
+[ ]   2 x cap-end.stl
+[ ]   2 x cap.stl
+[ ]   4 x pad.stl
+[ ]   1 x frame.stl
+[ ]   1 x cabin.stl
+[ ]   2 x keeper.stl
+[ ]   2 x nose.stl
+[ ]   2 x wall.stl
+[ ]   2 x door.stl
+[ ]   2 x door-mirror.stl
+[ ]   2 x bezel.stl
+[ ]   2 x windshield.stl
+[ ]   1 x roof.stl
+[ ]   2 x crate.stl
+[ ]   4 x passenger.stl
+[ ]   1 x platform.stl
+[ ]   2 x pivot.stl
+[ ]   2 x lever.stl
+[ ]   2 x buffer.stl
