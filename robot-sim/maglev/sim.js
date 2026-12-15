@@ -119,18 +119,20 @@ async function start(){
   el('inside').onclick=()=>{exploded=false;follow=true;cut=false;inside=!inside;view()}
   el('doors').onclick=()=>{exploded=false;open=!open;cut=inside=false;follow=true;view()}
   el('crates').onclick=()=>{exploded=false;loaded=!loaded;inside=true;cut=false;follow=true;view()}
+  const petg=()=>el('material').selectedIndex===1
   function reset(){
     x=-172;v=0;exploded=aboard=cut=inside=open=loaded=false;travel=0;follow=true
     for(const g of gates){g.open=false;g.t=0}
-    el('load').value=0;el('br').value=160;el('mass').value=el('style').selectedIndex?183:185;el('poles').selectedIndex=0;view()
+    el('load').value=0;el('br').value=160;el('mass').value=(petg()?[189.25,187.71]:[193.16,191.57])[el('style').selectedIndex];el('poles').selectedIndex=0;view()
   }
   el('style').onchange=()=>{
     shell.geometry=el('style').selectedIndex?sharp:round
     reset()
   }
+  el('material').onchange=reset
   el('reset').onclick=reset
   el('board').onclick=()=>{exploded=false;aboard=!aboard;inside=true;cut=false;follow=true;view()}
-  const grams=()=>Number(el('mass').value)+Number(el('load').value)+(aboard?4:0)+(loaded?4:0)
+  const grams=()=>Number(el('mass').value)+Number(el('load').value)+(aboard?(petg()?2.84:2.92):0)+(loaded?(petg()?4.20:4.32):0)
   for(const s of [-1,1])el(s<0?'back':'push').onclick=()=>{v=s*Math.min(400,270*185/grams())}
   reset()
   renderer.setAnimationLoop(now=>{

@@ -208,7 +208,7 @@ cards('Four corners, one test',[
 ('Keep the short line still','An adult must hold both beams flush or temporarily mount them in the middle two board positions. Keep fingers clear of the approaching car. Never let the train run off the end.'),
 ('Measure the space under the shoe','Try thin paper shims at both ends of each strip. Aim for 0.5–2 mm of free space, within 0.5 mm of each other, and at least 1 mm below the beam lip above both keepers. Record the mass and gaps.'),
 ('If one side drags','Remove the cargo, check that A faces A, and check that all strips lie flat. Compare the two strip lengths. Check for rubbing screws, rough seams and a twisted frame. Never add loose magnets.'),
-('Stop if it will not float','A 185 g train at an assumed 160 mT gives about 0.9 mm in the ideal model. The vendor does not provide a lift curve. If it touches the beam or hooks, stop and check the magnet grade before continuing.')],'Adult test')
+('Stop if it will not float','See pages 27–28. Test all four riders and both empty baskets. If any corner rubs or falls below 0.5 mm, stop. The strip has no verified lift curve.')],'Adult test')
 cards('Mark the baseboard',[
 ('Get a flat panel cut to 720 × 260 mm','Use 12–13 mm thickness. The next three pages are full-size marking strips. Print those pages on US Letter landscape at 100% or Actual Size. Check the 50 mm bar with a ruler.'),
 ('Work on the top face','Trim the three rectangles. Align A, B and C from left to right with the arrows facing the platform side. Align the bottom edge 50 mm above the front edge of the board. Widths are 230, 260 and 230 mm.'),
@@ -256,4 +256,23 @@ for i,(label,url) in enumerate(sources):
     c.linkURL(url,(78,y-4,756,y+16),relative=0)
 text(36,51,'Click any blue source to open it. Allowances cover hardware where a reliable local price was unavailable.',12,teal)
 end()
+bar('Adult reference   /   15 Dec 2026','What the moving train weighs')
+para(36,475,'Bambu Studio 2.0.1.50  /  A1 mini 0.4 mm  /  Textured PEI  /  Standard 0.20 mm. Three walls, three top and bottom layers, 10% infill. Brims and supports excluded. Four riders and two empty baskets ride along.',714,15)
+for i,v in enumerate([
+('Design','Printed train     +     magnets and screws     =     total','Air gap'),
+('Curved · PLA Basic','160.57 g          +          37.8–41.9 g          =          198.4–202.5 g','0.48–0.57 mm'),
+('Sharp · PLA Basic','158.98 g          +          37.8–41.9 g          =          196.8–200.9 g','0.51–0.60 mm'),
+('Curved · PETG HF','156.46 g          +          37.8–41.9 g          =          194.3–198.4 g','0.57–0.66 mm'),
+('Sharp · PETG HF','154.92 g          +          37.8–41.9 g          =          192.7–196.8 g','0.60–0.70 mm')]):row(397-i*37,*v)
+text(36,206,'Where the range comes from',18,blue)
+para(36,180,'Two 132 mm strips occupy 10.22 cubic centimetres. Using 3.6–4.0 g per cubic centimetre for flexible ferrite gives 36.8–40.9 g. Allow 1 g for four screws. Weigh these parts to replace both assumptions. Add any extra cargo separately.',710,15)
+text(36,104,'Flexible ferrite density reference   /   Magtech Taiwan',13,blue)
+c.linkURL('https://en.magtech.com.tw/products_detail/61',(35,99,460,120))
+text(36,64,'Air gaps assume 160 mT and level loading. See the test on the next page before building the full line.',14,teal)
+end()
+cards('Will it float with everyone aboard?',[
+('01    A close call','At an assumed 160 mT, the model carries 201.4 g at 0.5 mm clearance. Curved PLA can exceed this. At 150 mT the limit falls to 177 g. No option has confirmed lift. Start with Sharp PETG HF for the lowest weight.'),
+('02    Check the print preview','All 26 slices ran without supports. The steepest outer slopes reach 45 degrees. Inspect shoe ramps and window tips. Check floating shell paths at 144.6 mm on Curved and 134 mm on Sharp. Add a 7 mm outer brim to tall parts and slice again.'),
+('03    Test the real strips with an adult','Use the short track on page 16. Weigh the whole loaded car. Check all four gaps at the middle and across the joint. Keep each gap between 0.5 and 2 mm, with at most 0.5 mm difference. Check again after a push in both directions.'),
+('04    Decide before printing more','If a hook touches, a corner drags or the train tips, stop. Check the magnet faces, level the beams and centre the load. Repeat with the full load. Only continue when the loaded car passes.')],'Adult reference   /   Lift test')
 c.save()
