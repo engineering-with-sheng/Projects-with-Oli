@@ -49,6 +49,8 @@ python design.py --sharp
 node check.mjs
 ```
 
+`design.py` also writes `robot-sim/maglev/shell-view.stl`, a lighter shell for the web pages only. Always print `shell.stl`.
+
 To re-render the assembly animation after changing a part, run `npm ci` and then `node scripts/render-assembly.mjs` inside `robot-sim`. This needs ffmpeg and Chrome or Edge.
 
 [Simulator source](../robot-sim/maglev/) · [Published files](../robot-sim/public/oliver/) · [Manual build scripts](manual/)
