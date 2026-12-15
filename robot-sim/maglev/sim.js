@@ -1,3 +1,4 @@
+import wheelFile from "../../maglev/roller.stl?url"
 import trackFile from "../../maglev/track.stl?url"
 import shoeFile from "../../maglev/shoe.stl?url"
 import shellFile from "../../maglev/shell.stl?url"
@@ -54,11 +55,24 @@ async function start(){
   train.add(interior)
   add(interior,deck,pla,0,0,0)
   const chassis=add(train,shoe,pla,0,0,0)
+  const wheel=await loader.loadAsync(wheelFile)
+  const wheels=[]
+  for(const side of [-1,1])for(const pos of [-60,60]){
+    const group=new T.Group()
+    train.add(group)
+    group.position.set(pos,side*36.75,-12.7)
+    add(group,wheel,0x19aba4,0,0,0)
+    add(group,new T.CylinderGeometry(1.5,1.5,12,24).rotateX(Math.PI/2),0x414966,0,0,5.9)
+    add(group,new T.CylinderGeometry(2.8,2.8,2,24).rotateX(Math.PI/2),0x414966,0,0,-1.1)
+    wheels.push({group,side})
+  }
+  add(scene,box(596,12.7,3.048),0x00dfd1,0,0,19.524)
+  add(train,box(70,12.7,3.048),0xffad31,-.5,0,-1.524)
   const shell=add(train,round,pla,0,0,0)
   for(let i=-225;i<=225;i+=150)rails.push(add(scene,track,0x7891a9,i,0,0))
-  const station=add(scene,platform,0x386997,-237,-39,25)
+  const station=add(scene,platform,0x386997,-237,-45,25)
   station.rotation.x=Math.PI
-  const line=add(scene,box(126,3,.5),0xffce4a,-172,-44,25)
+  const line=add(scene,box(126,3,.5),0xffce4a,-172,-50,25)
   const bolts=[]
   for(const s of [-1,1]){
     add(scene,box(596,12.7,3.048),0xffad31,0,s*23,19.524)
@@ -69,12 +83,12 @@ async function start(){
     doors.push({leaf,s})
     bins.push(add(interior,basket,pla,42*s,0,2.8))
     const x=s*264
-    add(scene,pivot,0x415975,x,-64,0)
-    const gate=add(scene,arm,0xff603a,x,-64,28)
+    add(scene,pivot,0x415975,x,-69,0)
+    const gate=add(scene,arm,0xff603a,x,-69,28)
     for(let y=10;y<72;y+=16)add(gate,box(10,7,.4),0xfff6d7,0,y,8)
     const bolt=new T.CylinderGeometry(4,4,4,24).rotateX(Math.PI/2)
-    add(scene,bolt,0xdddddd,x,-64,38)
-    const pin=add(scene,bolt,0xffcc35,x,-82,38)
+    add(scene,bolt,0xdddddd,x,-69,38)
+    const pin=add(scene,bolt,0xffcc35,x,-87,38)
     add(scene,stop,0xee6645,s*301,5,0).scale.x=s
     const button=el(s<0?'west':'east')
     const g={s,gate,pin,button,open:false,t:0}
@@ -123,7 +137,7 @@ async function start(){
   function reset(){
     x=-172;v=0;exploded=aboard=cut=inside=open=loaded=false;travel=0;follow=true
     for(const g of gates){g.open=false;g.t=0}
-    el('load').value=0;el('br').value=160;el('mass').value=(petg()?[189.25,187.71]:[193.16,191.57])[el('style').selectedIndex];el('poles').selectedIndex=0;view()
+    el('load').value=0;el('br').value=160;el('mass').value=(petg()?[197.63,196.08]:[201.43,199.84])[el('style').selectedIndex];el('poles').selectedIndex=0;view()
   }
   el('style').onchange=()=>{
     shell.geometry=el('style').selectedIndex?sharp:round
@@ -132,14 +146,23 @@ async function start(){
   el('material').onchange=reset
   el('reset').onclick=reset
   el('board').onclick=()=>{exploded=false;aboard=!aboard;inside=true;cut=false;follow=true;view()}
-  const grams=()=>Number(el('mass').value)+Number(el('load').value)+(aboard?(petg()?2.84:2.92):0)+(loaded?(petg()?4.20:4.32):0)
+  const grams=()=>Number(el('mass').value)+Number(el('load').value)+(aboard?(petg()?2.92:3):0)+(loaded?(petg()?4.26:4.36):0)
   for(const s of [-1,1])el(s<0?'back':'push').onclick=()=>{v=s*Math.min(400,270*185/grams())}
+  el('test250').onclick=()=>{
+    el('load').value=0
+    el('load').value=Math.max(0,250-grams()).toFixed(2)
+  }
   reset()
   renderer.setAnimationLoop(now=>{
     const dt=Math.min(.05,(now-last)/1000)
     last=now
     const attract=el('poles').selectedIndex
     const b=balance(grams(),el('br').value/1000)
+    el('total').textContent=grams().toFixed(2)+' g total'
+    for(const {group,side} of wheels){
+      group.rotation.z=-side*x/4.5
+      group.position.z=exploded?-32:-12.7
+    }
     const gap=attract?0:b.gap
     const free=gap>0&&gap<4.8
     if(!free)v=0
@@ -147,7 +170,7 @@ async function start(){
       g.t=T.MathUtils.clamp(g.t+(g.open?1:-1)*dt*2.8,0,1)
       g.gate.rotation.z=-g.s*g.t*Math.PI/2
       g.pin.visible=!exploded&&(g.t===0||g.t===1)
-      g.pin.position.set(264*g.s+(g.t?18*g.s:0),g.t?-64:-82,38)
+      g.pin.position.set(264*g.s+(g.t?18*g.s:0),g.t?-69:-87,38)
       g.button.disabled=(g.t>0&&g.t<1)||x*g.s>172||(v*g.s>0&&x*g.s>15)
       g.button.textContent=(g.open?'Close ':'Open ')+(g.s<0?'left':'right')
     }
@@ -172,7 +195,7 @@ async function start(){
     el('gap').textContent=gap.toFixed(2)+' mm gap'
     el('speed').textContent=Math.round(Math.abs(v)/10)+' cm/s'
     el('forces').textContent=attract?'Opposite poles pull the car down.':
-      'Lift '+b.force.toFixed(3)+' N · Weight '+b.weight.toFixed(3)+' N · '+(free?'Per strip '+(b.force/2).toFixed(3)+' N':'Contact load '+Math.abs(b.force-b.weight).toFixed(3)+' N')
+      'Lift '+b.force.toFixed(3)+' N · Weight '+b.weight.toFixed(3)+' N · '+(free?'3 lanes · ideal balance':'Contact load '+Math.abs(b.force-b.weight).toFixed(3)+' N')
     const movingGate=exploded||open||travel>0||gates.some(g=>g.t>0&&g.t<1)
     el('push').disabled=!free||x===hi||movingGate
     el('back').disabled=!free||x===lo||movingGate

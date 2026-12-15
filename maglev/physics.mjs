@@ -1,12 +1,18 @@
 // Ideal long-rail pole-sheet model. SI units inside, mm and grams at UI.
-export function lift(gap,br=.16,length=132,offset=0) {
+function pair(gap,br=.16,length=132,offset=0) {
   const w=.0127, u=offset*.001
   const sheet=d=>{
     const F=x=>x*Math.atan(x/d)-.5*d*Math.log1p((x/d)**2)
     return F(u+w)+F(u-w)-2*F(u)
   }
   const z=Math.max(.0000001,gap*.001)
-  return br**2*2*length*.001/(8e-7*Math.PI**2)*(sheet(z)-2*sheet(z+.003048)+sheet(z+.006096))
+  return br**2*length*.001/(8e-7*Math.PI**2)*(sheet(z)-2*sheet(z+.003048)+sheet(z+.006096))
+}
+export function lane(gap,br,length,offset,i){
+  return [-1,0,1].reduce((sum,j)=>sum+(-1)**(i-j)*pair(gap,br,i===0?70:length,offset+(i-j)*23),0)
+}
+export function lift(gap,br=.16,length=132,offset=0){
+  return [-1,0,1].reduce((sum,i)=>sum+lane(gap,br,length,offset,i),0)
 }
 export function balance(grams,br=.16,length=132,offset=0){
   const weight=grams*.00981

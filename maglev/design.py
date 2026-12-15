@@ -30,21 +30,39 @@ def diamond(x,y,r):
     return box(-r,-r,-50,2*r,2*r,100).rotate((0,0,45)).translate((x,y,0))
 # The beam prints vertically. Its two lengthwise channels need no ceilings.
 track=box(-75,-32,14,150,64,8.6)+box(-75,-18,0,150,36,15)
-for y in (-23,23):track-=box(-76,y-6.7,18,152,13.4,3.4)
-for x in (-45,45):track-=diamond(x,0,1.24)
+for y in (-23,0,23):track-=box(-76,y-6.7,18,152,13.4,3.4)
+for x in (-45,45):track-=diamond(x,11.5,1.24)
 save('track',endprint(track,150))
 # One-piece wraparound shoe with four fastening points and two magnet beds.
 shoe=box(-71,-35.4,-4.6,142,70.8,4.6)
+# End-mounted printed wheels on nylon M3 screws. Ramp into the central keeper.
 for side in (-1,1):
-    shoe+=box(-71,32.6 if side>0 else -35.4,-20.8,142,2.8,18)
-    shoe+=box(-71,25 if side>0 else -35.4,-20.8,142,10.4,2.8)
-    y=side*23
+    hook=box(-53,32.6,-20.8,106,2.8,18)+box(-53,25,-20.8,106,10.4,2.8)
+    hook = hook ^ hull([(x,y,z) for x,z in [(-53,0),(53,0),(53,-22),(-31,-22)] for y in (24,36)])
+    shoe += hook if side>0 else hook.mirror((0,1,0))
+    for x in (-60,60):
+        ear=hull([(x+dx,side*y,z) for dx,y in [(-11,34),(-3,41.5),(7,41.5),(10,34)] for z in (-4.6,0)])
+        shoe+=ear
+        shoe-=diamond(x,side*36.75,1.16)
+for y in (-23,0,23):
     # The far end of each open pocket ramps up at 45 degrees.
-    shoe-=hull([(x,yy,z) for x,z in [(-68,-3.4),(65,-3.4),(69.4,1),(-68,1)] for yy in (y-6.7,y+6.7)])
+    shoe-=hull([(x,yy,z) for x,z in ([(-68,-3.4),(65,-3.4),(69.4,1),(-68,1)] if y else [(-36,-3.4),(35,-3.4),(39.4,1),(-36,1)]) for yy in (y-6.7,y+6.7)])
     for x in (-52,52):shoe-=diamond(x,side*13.4,.85)
-for x in (-35,0,35):
-    shoe-=hull([(x+dx,y,z) for dx,y in [(-12,-10),(-12,10),(3,10),(13,0),(3,-10)] for z in (-6,2)])
 save('shoe',endprint(shoe,142))
+rollers=M()
+for radius,name in [(4.5,'roller'),(4.35,'roller-loose'),(4.6,'roller-close')]:
+    wheel=M.cylinder(8,radius,quality=64)-bore(0,0,1.65)
+    save(name,wheel)
+    for x in (-60,60):
+        for side in (-1,1):
+            w=wheel.translate((x,side*36.75,-12.7))
+            assert (w^shoe).volume()<1e-6
+            if name=='roller':rollers+=w
+for air in (0,.5,1,2,4.8):
+    for drift in (-.25,0,.25):
+        assert (((shoe+rollers).translate((0,drift,27.2+air)))^track).volume()<1e-5
+assert (shoe^box(-35.5,-6.35,-3.048,70,12.7,3.048)).volume()<1e-6
+assert (track^box(-75,-6.35,18,150,12.7,3.048)).volume()<1e-6
 # Common deck with permanent seats, cargo sockets, doorways and locating cheeks.
 deck=box(-71,-35.5,0,142,71,2.8)
 for s in (-1,1):
@@ -139,7 +157,7 @@ for x in (-42,42):
 for x in (-20,20):
     for y in (-11,11):
         assert (solid^person.translate((x,y,4.6))).volume()<1e-5
-assembled=body+deck+shoe
+assembled=body+deck+shoe+rollers
 # Sturdy overhead gates and independent backup stops.
 base=box(-25,-25,0,50,50,28)-bore(0,0,2.25)-bore(0,0,5,6)
 base-=M.cylinder(3,5,2.25,quality=48).translate((0,0,5))
@@ -147,7 +165,7 @@ for x,y in [(0,-18),(-18,0),(18,0)]:
     base-=bore(x,y,2.4)
 for x in (-15,15):base-=hole(x,12,1.25)
 save('pivot',base)
-arm=box(-5,-48,0,10,120,8)+box(-9,-48,0,18,22,8)
+arm=box(-5,-54,0,10,126,8)+box(-9,-54,0,18,28,8)
 save('lever',arm-bore(0,0,2.3)-bore(0,-18,2.4))
 stop=box(0,0,0,24,24,9)+box(0,0,0,4,24,42)
 deck=box(0,0,0,130,48,25)-box(2,2,2,126,44,25)
@@ -161,10 +179,10 @@ save('buffer-left',stop.mirror((1,0,0)))
 save('platform',deck)
 
 for side in [-1,1]:
-    fixed=base.translate((264*side,-64,0))
-    fixed+=box(-237,-87,0,130,48,25)
+    fixed=base.translate((264*side,-69,0))
+    fixed+=box(-237,-93,0,130,48,25)
     bumper=(stop if side==1 else stop.mirror((1,0,0))).translate((301*side,5,0))
-    for y in (-23,23):
+    for y in (-23,0,23):
         opening=box(301 if side==1 else -302,y-6.7,18,1,13.4,3.4)
         assert (opening-bumper).volume()<1e-5
     fixed+=bumper
@@ -172,7 +190,7 @@ for side in [-1,1]:
     fixed+=box(-300,-18,0,600,36,14)
     parked=assembled.translate((172*side,0,28.24))
     for deg in range(91):
-        moving=arm.rotate((0,0,-side*deg)).translate((264*side,-64,28))
+        moving=arm.rotate((0,0,-side*deg)).translate((264*side,-69,28))
         assert (moving ^ fixed).volume()<1e-5
         assert (moving ^ parked).volume()<1e-5
     for gap in (2,4,6):
@@ -180,6 +198,6 @@ for side in [-1,1]:
         assert (car ^ fixed).volume()<1e-5
         assert (car ^ moving).volume()<1e-5
         assert (car.translate((side,0,0)) ^ fixed).volume()>0
-        closed=arm.translate((264*side,-64,28))
+        closed=arm.translate((264*side,-69,28))
         assert (car.translate((-41*side,0,0)) ^ closed).volume()>0
 print('Both lever sweeps, buffers and gate engagement passed')

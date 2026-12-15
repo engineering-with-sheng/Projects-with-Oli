@@ -1,3 +1,4 @@
+R3 • Three lanes • Do not mix with two-lane parts or templates. Fit four rollers per page 29. Optional-fit replaces the standard set only if needed.
 Choose Shared plus either Curved or Sharp. Do not print both styles.
 Only the single-piece shell changes.
 OLIVER EXPRESS  |  Print in mm, 100%, one material, supports off.
@@ -17,3 +18,4 @@ Adult supervises tools and all magnets. See Oliver-Express.pdf.
 [ ]   1 x platform.stl
 [ ]   4 x passenger.stl
 [ ]   2 x crate.stl
+[ ]   4 x roller.stl

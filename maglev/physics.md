@@ -1,28 +1,17 @@
-# Will Oliver Express float level?
+# Three-lane lift model
 
-**Design prediction, pending physical measurement.** The photos inform the body and wraparound beam. They do not reveal the internal magnets. This model separates magnetic lift from mechanical guidance. [How full-scale maglev works](https://www.energy.gov/articles/how-maglev-works) and the [Science Buddies guided-strip experiment](https://www.sciencebuddies.org/science-fair-projects/project-ideas/Phys_p093/physics/maglev-train-weight?mode=procedure) provide background. The train uses a hand push for propulsion.
+The outer lanes use 132 mm car strips and the centre uses 70 mm. Reverse both middle magnets. Each corresponding pair repels. We include all nine car-to-track interactions. The car rides on a 64 mm beam with 9 mm printed wheels at ±36.75 mm, nominally 0.25 mm clear per side before axle play. Contact, tilt and wear need a bench test.
 
-## Force and moment balance
+The simulation integrates the vertical force between uniform magnetic pole sheets across the strip width, treating the rail as infinitely long. For width w, face spacing d and lateral offset u, define F(x) = x atan(x/d) − d ln(1 + (x/d)²)/2 and S(d) = F(u+w) + F(u−w) − 2F(u). One pair with moving strip length L gives signed vertical force
 
-Two 132 mm car strips sit 23 mm either side of the centreline. With a centred load the two sides share the weight. For the pitch check, each strip is approximated by two equal halves acting at an effective arm of 38 mm (132 divided by the square root of 12). The shoe guides provide lateral reactions. Their 2.8 mm return lips run beneath the beam. Contact can add drag. The animation assumes level attitude and no guide friction beyond the illustrative horizontal drag.
+    L Br² [S(g) − 2 S(g+t) + S(g+2t)] / (2 π μ₀)
 
-The simulation integrates the vertical force between uniform magnetic pole sheets across the strip width, treating the rail as infinitely long. For width w, face spacing d and lateral offset u, define F(x) = x atan(x/d) − d ln(1 + (x/d)²)/2 and S(d) = F(u+w) + F(u−w) − 2F(u). Two strips of length L give total lift
-
-    2 L Br² [S(g) − 2 S(g+t) + S(g+2t)] / (2 π μ₀)
-
-Use SI units. Thickness t = 3.048 mm, width w = 12.7 mm and length L = 132 mm. The assumed effective remanence Br = 0.16 T needs calibration. The supplier gives dimensions and polarity, but no load-versus-gap measurements.
+Use SI units. Thickness t = 3.048 mm, width w = 12.7 mm and length L = 132 or 70 mm. The assumed effective remanence Br = 0.16 T needs calibration. The supplier gives dimensions and polarity, but no load-versus-gap measurements.
 
 Each 3.4 mm channel has an integral 1.2 mm barrier. With both 3.048 mm magnets against their backing surfaces, pole gap is air clearance plus 3.104 mm. The shoe bottom is at 22.6 mm plus clearance. Its deck is 4.6 mm higher. The top of each keeper is 18 mm below deck, allowing 4.8 mm vertical travel before contact.
 
-| Assumed total mass | Ideal air gap at 160 mT |
-|---|---:|
-| 165 g | 1.42 mm |
-| 185 g | 0.88 mm |
-| 193 g | 0.69 mm |
-| 205 g | 0.42 mm |
+For car lane i and track lane j in {-1, 0, 1}, use u = lateral offset + (i − j) × 23 mm. Multiply by (−1)^(i−j) and sum. The model assumes long straight rails, level travel and equal remanence. It omits end effects, printed tolerances, friction and magnetic material variation.
 
-These masses and magnet strength are estimates. Weigh the printed assembly and enter its actual mass. The supplier gives no lift curve. The model ignores cross-rail fields, impacts and end effects. Run node check.mjs to verify small-angle restoring moments at four loads and two lateral offsets. Friction and uneven loading can still cause drag and tilt.
+At 160 mT the predicted capacity at 1 mm is 258.6 g. A 250 g load predicts 1.18 mm. At 140 mT it touches down. Neither strength is a measurement. The 250 g target is separate from the loaded-train test. See the workbook for checks.
 
-## Test first
-
-An adult should check both ends of each strip with paper shims on a two-beam test track. Aim for 0.5–2 mm free air and no more than 0.5 mm difference across corners. Check that neither hook rides on the flange. Remove cargo and recheck polarity and flatness if necessary. Do not proceed with the full build if the shoe drags or the shell unseats.
+Run node check.mjs for equilibrium and approximate small-angle restoring torque tests. Pitch uses a two-point approximation. Use the physical four-corner test before trusting either design.
