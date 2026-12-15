@@ -1,5 +1,11 @@
 # Oliver Express · build a magnetic shuttle
 
+**Design by Sheng Qi and Oliver**
+
+For educational purposes only. Not for use on a real engineering project.
+
+[Engineering drawings · 22 sheets](../robot-sim/public/oliver/Engineering-Drawings.pdf) · ANSI B, third angle, metric. OE-020 and OE-021 give proposed tolerances and worst-case fits. Confirm them with actual printed parts.
+
 [Open the simulator](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/) · [Download the illustrated manual](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-Express.pdf) · [Get the STL kit](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-STLs.zip)
 
 ![Curved body at the station](boarding.png)
@@ -40,3 +46,7 @@ node check.mjs
 ```
 
 [Simulator source](../robot-sim/maglev/) · [Published files](../robot-sim/public/oliver/) · [Manual build scripts](manual/)
+
+## Rebuild the illustrated PDFs
+
+From the manual folder, run art.py, figures.py, labplates.py, drawings.py, book.py and learn.py in that order with Python 3.12 in UTF-8 mode. Additional dependencies are VTK, Pillow, ReportLab, PyMuPDF and the Windows Arial and Trebuchet fonts. The drawing set supplies the third-angle illustration for the textbook.
