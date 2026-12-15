@@ -8,6 +8,10 @@ For educational purposes only. Not for use on a real engineering project.
 
 [Open the simulator](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/) · [Download the illustrated manual](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-Express.pdf) · [Get the STL kit](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-STLs.zip)
 
+[![Looping animation of the train and railway being assembled](assembly.gif)](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/assembly.html)
+
+[Watch the assembly live](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/assembly.html) · [Download the video](assembly.mp4)
+
 ![Curved body at the station](boarding.png)
 
 Build a straight 600 mm railway for a reversible, hand-pushed car with two locking lever gates. The car has two sliding doors, four seats, removable riders, two cargo baskets and a single lift-off body and roof. Choose **Curved** or **Sharp**. Only shell.stl changes. The same hardware, suspension and station fit both.
@@ -44,6 +48,8 @@ python design.py
 python design.py --sharp
 node check.mjs
 ```
+
+To re-render the assembly animation after changing a part, run `npm ci` and then `node scripts/render-assembly.mjs` inside `robot-sim`. This needs ffmpeg and Chrome or Edge.
 
 [Simulator source](../robot-sim/maglev/) · [Published files](../robot-sim/public/oliver/) · [Manual build scripts](manual/)
 

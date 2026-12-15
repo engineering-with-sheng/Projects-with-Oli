@@ -4,7 +4,7 @@
 import * as T from 'three'
 import {STLLoader} from 'three/addons/loaders/STLLoader.js'
 import {balance} from '../../maglev/physics.mjs'
-const files=import.meta.glob('../../maglev/*.stl',{query:'?url',import:'default',eager:true})
+const files=import.meta.glob(['../../maglev/*.stl','!**/roller-*.stl'],{query:'?url',import:'default',eager:true})
 
 export const LOOP=26
 const canvas=document.querySelector('canvas')
@@ -98,7 +98,7 @@ const captions=[
 ]
 let label=-1
 function caption(t){
-  let i=captions.findLastIndex(c=>t>=c[0])
+  let i=captions.filter(c=>t>=c[0]).length-1
   const [from,title,detail]=captions[i],end=captions[i+1]?.[0]??Infinity
   if(i!==label){
     document.getElementById('title').textContent=title
@@ -224,7 +224,7 @@ async function build(){
   return view
 }
 
-const view=await build()
+let view
 function pose(t){
   t=((t%LOOP)+LOOP)%LOOP
   for(const {object,home,channels} of moves){
@@ -256,8 +256,17 @@ function resize(){
   camera.aspect=innerWidth/innerHeight
   camera.updateProjectionMatrix()
 }
-resize()
-addEventListener('resize',resize)
 // ?still hands the clock to the renderer script.
-window.assembly={LOOP,pose,scene,moves}
-if(!new URLSearchParams(location.search).has('still'))renderer.setAnimationLoop(now=>pose(now/1000))
+const still=new URLSearchParams(location.search).has('still')
+if(still)document.getElementById('back').remove()
+build().then(v=>{
+  view=v
+  resize()
+  addEventListener('resize',resize)
+  window.assembly={LOOP,pose,scene,moves}
+  let start
+  if(!still)renderer.setAnimationLoop(now=>pose((now-(start??=now))/1000))
+}).catch(error=>{
+  document.getElementById('title').textContent='Could not load the animation'
+  console.error(error)
+})
