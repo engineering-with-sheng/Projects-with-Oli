@@ -3,10 +3,10 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from collections import OrderedDict
 D=Path('..')
 O=Path('../../robot-sim/public/oliver')
-bom={'gauge':1,'track':4,'cap-end':2,'cap':2,'pad':4,'frame':1,'cabin':1,'keeper':2,'nose':2,'wall':2,'door':2,'door-mirror':2,'bezel':2,'windshield':2,'roof':1,'crate':2,'passenger':4,'platform':1,'pivot':2,'lever':2,'buffer':2}
+bom={'shell':1,'deck':1,'shoe':1,'door':2,'track':4,'pivot':2,'lever':2,'buffer':1,'buffer-left':1,'platform':1,'passenger':4,'crate':2}
 assert set(bom)=={p.stem for p in D.glob('*.stl')}
 print(sum(bom.values()))
-checklist='Choose Shared plus either Curved or Sharp. Do not print both styles.\nStyle parts: frame, roof, nose, windshield and wall.\nOLIVER EXPRESS  |  Print in mm, 100%, one material, supports off.\nPrint gauge first. Check a 150 mm track and a 174 mm frame.\nUse the supplied rotations. Arrange as independent objects.\nAdult supervises tools and all magnets. See Oliver-Express.pdf.\n\n'+''.join(f'[ ]   {v} x {k}.stl\n' for k,v in bom.items())
+checklist='Choose Shared plus either Curved or Sharp. Do not print both styles.\nOnly the single-piece shell changes.\nOLIVER EXPRESS  |  Print in mm, 100%, one material, supports off.\nCheck the 150 mm track and 174 mm shell. Add brims to tall prints.\nUse the supplied rotations. Arrange as independent objects.\nAdult supervises tools and all magnets. See Oliver-Express.pdf.\n\n'+''.join(f'[ ]   {v} x {k}.stl\n' for k,v in bom.items())
 (D/'PRINT.txt').write_text(checklist)
 with ZipFile(O/'Oliver-STLs.zip','w',ZIP_DEFLATED) as z:
     for k in bom:
@@ -28,86 +28,42 @@ sources=[
 ('Simulator, manual and print files   /   GitHub Pages','https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/')]
 steps=[]
 def step(*args):steps.append(args)
-step('fit','Test the fit','ADULT','1 gauge   /   1 small screw   /   strip offcut',
-'Try a short piece in the slot. It should slide in easily.',
-'Turn one small screw into a round hole by hand. Stop when snug.',
-'Reject a split or loose test. Check scale and hole fit before printing more.')
-step('pad','Hide a magnet','ADULT','4 pad trays   /   4 short magnets, 48 mm each',
-'Set a blue tray flat with the pocket up.',
-'Put the marked A face DOWN against the thin floor. Repeat for all four.',
-'The flat magnet must sit below the rim. A faces the track through the plastic.')
-step('four','Line up the four trays','TEAM','1 frame   /   4 filled trays',
-'Stack card into a block 128 × 63 mm and 20 mm tall. Centre two rows of trays on it.',
-'Lower the frame over the trays. Let both long skirts hang beside the block.',
-'View from below. Leave a 9 mm space between tray ends and 46 mm between row centres. Keep A down.')
-step('seats','Lower the cabin','TEAM','1 cabin floor   /   frame supported on four filled trays',
-'Let your helper hold the frame and trays. Put the seats on top.',
-'Match all eight little ears to the holes below. Ask your helper to hold them.',
-'The tray holes and seat tabs must line up. If they move, your helper can hold one tray at a time from below.')
-step('wash','Lock in the magnets','ADULT','8 small screws   /   2 per tray',
-'Start one screw in every ear. Each passes through the frame into a tray.',
-'Tighten a little at a time. Check the four cases stay shut when you lift the car.',
-'Stop if any tip shows, the floor bends, or a case opens. Never use a power driver.')
-step('keepers','Add the safety lips','TEAM','2 keepers   /   6 small screws',
-'Flip the frame over. Put one strip on each long skirt.',
-'The wide edges point IN. Your helper fits three screws on each side.',
-'These lips reach under the beam. Slide the bare track in from an end to check.')
-step('noses','Match the two noses','OLIVER','2 rounded nose bases',
-'Turn the car upright. The narrow ends point away from the seats.',
-'Set the tall corners beside the cabin. Find the two holes in each nose floor.',
-'The two ends are twins. Rotate the second nose half a turn.')
-step('under','Fasten from below','ADULT','4 small screws   /   2 per nose',
-'Hold both noses in place. Turn the car over on a soft surface.',
-'Drive two screws up into each nose. Turn the car upright again.',
-'Each nose should stay still when gently pressed. Keep the screw heads low.')
-step('door','Make a sliding door','TEAM','1 wall   /   1 door   /   1 door-mirror   /   1 bezel',
-'Lay the wall flat. Put the two yellow doors in the built-in rails.',
-'Windows go up. Handles face you and meet in the middle. Add the green rim.',
-'Move the doors before adding screws. The tabs on the rim match four holes.')
-step('bezel','Try the handles','TEAM','4 small screws per wall   /   build 2 walls',
-'Your helper starts four screws around the rim. Keep them just snug.',
-'Slide the handles apart and together. Repeat on the other wall.',
-'Use eight screws in total. If a door sticks, remove burrs and ease the screws.')
-step('wall','Join the sides','TEAM','2 finished walls   /   8 small screws',
-'Fit one wall between the noses. Handles face out. The stripes sit low.',
-'Your helper puts two screws at each end of the wall. Repeat on the far side.',
-'The screws go into the tall posts. The wall tops must sit level with the noses.')
-step('glass','Finish the curves','TEAM','2 windshield panels   /   4 small screws',
-'Match each wide edge to the tall end of a nose. The vents go near the tip.',
-'Seat each panel on the slope. Your helper adds two screws at a right angle to it.',
-'Both panels print flat. The outside faces the sky.')
-step('cargo','Give everyone a seat','OLIVER','4 passengers   /   2 open crates',
-'Put one round foot in each seat. Drop one basket into each end.',
-'Keep both baskets empty for the first test. Count four riders and two crates.',
-'Load both ends equally. To change baskets later, an adult takes off the roof.')
-step('roof','Close the roof','TEAM','1 curved roof   /   4 small screws',
-'Set the roof on the walls. Its detailed face faces up.',
-'Your helper fits four screws. Open and close the doors. Weigh the car.',
-'Use a hand driver. A roof that rocks means something underneath is out of place.')
-step('short','Build a short test line','ADULT','2 tracks   /   2 cap-end   /   2 test strips, 296 mm   /   12 screws',
-'Butt two tracks together. Lay both strips A up. Centre each strip 9 mm from a side.',
-'Point the closed cap ends OUT. Lower the covers over the strips. Fit six screws per cap.',
-'Keep both beams aligned on a flat surface. Use the close-up on the next page.')
-step('test','Check the covers','ADULT','Close-up   /   6 small screws per cap',
-'Start the middle pair. Add the two pairs near the ends. Turn gently by hand.',
-'Check the seam is flat and no strip can escape. Both tracks must stay aligned.',
-'The screw heads sit between the rails. Never drive through a magnet. Check no case rocks.')
-step('slide','Does it float?','TEAM','Short line   /   finished car   /   paper shims',
-'Hold both tracks together. Slide the car on from an end. The lips go under the beam.',
-'Centre the train. Check for a gap at all four pads. Push softly and catch it.',
-'Use the test on the next page. Stop if the car catches or the covers rub.')
-step('long','Make the full line','ADULT','4 tracks   /   2 end caps   /   2 open caps   /   2 strips, 596 mm',
-'After the board is ready, mount four bare tracks. Fit both long strips A up.',
-'Blue closed ends face out. Green open caps go in the middle. Fit 24 small screws.',
-'Start reused threads by turning backwards until they click. Replace stripped parts.')
+step('strip','Set two strips in the shoe','ADULT','1 shoe   /   2 magnets, 132 mm each',
+'Rest the shoe on its two hooks. Both long pockets face up.',
+'Lay one magnet in each pocket. The marked A faces point DOWN.',
+'Slide both strips to the square ends. Check the magnets lie below the rim, away from the holes.')
+step('deck','Join the deck and shoe','ADULT','1 deck   /   4 small M2 screws',
+'Lower the seats onto the shoe. Line up the four holes. Keep both strips flat.',
+'Start all four screws by hand. Turn each a little at a time until just snug.',
+'No magnet should be able to slip out. Stop if a screw tip shows, the plastic cracks or a hole strips.')
+step('cargo','Fill the seats','OLIVER','Optional   /   4 passengers and 2 baskets',
+'Put the four round feet in the seat sockets.',
+'Lower the baskets into the two big spaces. Leave them empty for now.',
+'Try one pair of riders at a time. Place them in opposite corners to balance the train.')
+step('door','Stand up the doors','TEAM','2 matching sliding panels',
+'Stand each door on its long edge. Put the finger opening near the top.',
+'Place one on each side outside the seat guards and between the two end posts.',
+'Keep the doors upright with your fingers until the shell comes down. They have no clips to bend.')
+step('shell','Lower the whole shell','TEAM','1 shell   /   Curved OR Sharp',
+'Match the four slots along the shell to the sloping tabs on the deck.',
+'Lower the shell straight down over both doors. Move each door using its window.',
+'No tools needed. Lift the shell to reload. Carry the train by supporting the base, never by the roof.')
+step('feed','Thread the guideway','ADULT','First test   /   2 beams and 2 temporary strips, 296 mm each',
+'Try a short offcut through each tunnel. It must slide freely. Clear burrs first.',
+'Feed both strips A UP into the first beam. Slide the second beam onto the free ends.',
+'Work on a flat table. Hold both beams together and centre the strips. Keep an adult at the open ends.')
+step('slide','Try a gentle push','TEAM','Finished train   /   short test line',
+'An adult holds the beams together. Slide the car on from one end.',
+'Check both hooks pass under the track edges. Centre the car. Push gently and catch it.',
+'Do the float check on the next page. Stop if any magnet moves out of a tunnel or the train scrapes.')
 step('pivot','Build two levers','ADULT','2 blocks   /   2 levers   /   2 long bolts, nuts, washers and short pins',
 'Fit an M4 nut under each block. Put a washer under each long bolt head.',
 'Pass the 35 mm bolt through the lever pivot into the nut. Use the 20 mm bolt as a loose lock pin.',
 'Orient each block with two side sockets and one facing you. Recess the nut. Check free rotation and no protruding tip.')
 step('station','Finish the station','ADULT','1 platform   /   2 gates   /   2 buffers   /   10 board screws',
 'Mount the platform and both gates from below. Open the gates. Slide the train on.',
-'Add the two red buffers LAST. Keep the train secure while working under the board.',
-'Two board screws per part. The upright faces point towards the track. Never invert a loose train.')
+'Use buffer-left at the left end. Add both red stops last. Hold the car steady.',
+'Two board screws per part. Both low wings must block BOTH tunnels. Never invert a loose train.')
 step('gates','Stop and go','TEAM','Left picture   /   closed                     Right picture   /   open',
 'Your helper lifts the short pin. Move the wide handle until the arm clears the track.',
 'Your helper puts the pin in the new hole. To close, point the arm across the rails.',
@@ -192,21 +148,21 @@ pic('../boarding.png',27,76,738,348)
 text(39,39,'AGES 8+   WITH AN ADULT      /      CURVED + SHARP      /      ONE COLOUR      /      NO GLUE',14,white,'H')
 c.showPage()
 bar('Two ways to build','Which train will you build?')
-for i,(file,title,cap) in enumerate([('../boarding','A    Curved','A smooth roof and rounded noses.'),('../sharp','B    Sharp','Flat panels and crisp corners.')]):
+for i,(file,title,cap) in enumerate([('../boarding','A    Curved','A smooth roof and rounded noses.'),('../sharp','B    Sharp','Faceted shoulders and sharp corners.')]):
     x=34+368*i
     pic(file+'.png',x,297,354,169);text(x,264,title,22,blue);text(x,236,cap,15)
 rect(34,56,724,150,pale,12)
 text(51,175,'Open Shared. Then choose just ONE other folder.',21,blue)
-para(51,145,'Print everything on the checklist from Shared plus Curved OR Sharp. Keep the frame, walls, noses, roof and windshields together as a set. Both trains follow the same picture steps. The pictures show the curved train.',687,16)
+para(51,145,'Print everything on the checklist from Shared plus Curved OR Sharp. Only the one-piece shell changes. The deck, magnetic shoe, two doors and whole railway are shared. Both trains follow the same picture steps. The pictures show the curved train.',687,16)
 text(51,75,'The colours help you find parts. Every plastic piece can be the same colour.',15,teal)
 end()
 cards('Oliver and the grown-up',[
 ('OLIVER    /    Find, match and test','Sort cool parts. Count the holes. Try the doors and seat the passengers. Blue and green show new pieces. Orange arrows show where to move them.'),
 ('TEAM    /    Work together','Oliver holds cool plastic parts. An adult handles all screws, cutters, magnets, gates and power tools. The short pin and little figures are choking hazards.'),
-('ADULT    /    Control the magnets','Count every strip and scrap. Keep them away from mouths, younger children and pets. Stop if a cover cracks. If someone might have swallowed a magnet, get medical help immediately.'),
+('ADULT    /    Control the magnets','Count every strip and scrap. Keep them away from mouths, younger children and pets. Stop if a part cracks. If someone might have swallowed a magnet, get medical help immediately.'),
 ('A prototype to test together','This model has digital fit checks, not a physical test. Try the short track before committing to a full build. The train needs a hand push. It does not drive itself.')],'Safety first')
 bar('Canada   /   CAD','Shopping list for one railway')
-items=[('One magnetic roll','CHUNNIAO 10 ft, 1/2 × 0.12 in, no adhesive [1]','$43.99*'),('One 1 kg spool','Bambu PLA Basic [2]  OR  Bambu PETG HF [3]','$22.99 / 29.99'),('100 small screws','M2 × 6 mm stainless Phillips tapping screws, 66 used [5]','$9.99'),('One flat board','1/2 in × 24 × 48 in panel [6], cut to 720 × 260 mm','$10.20'),('18 board screws','#6 × 3/4 in flat head, square drive [7], buy a pack','$8 est.'),('Two gate kits','Each kit below, including a lock pin [8]','$8 est. total'),('Cut and print','Store cut $5 and printer power $2, both estimates','$7 est.')]
+items=[('One magnetic roll','CHUNNIAO 10 ft, 1/2 × 0.12 in, no adhesive [1]','$43.99*'),('One 1 kg spool','Bambu PLA Basic [2]  OR  Bambu PETG HF [3]','$22.99 / 29.99'),('Small screws','M2 × 6 mm stainless Phillips tapping screws, 4 used, pack of 100 [5]','$9.99'),('One flat board','1/2 in × 24 × 48 in panel [6], cut to 720 × 260 mm','$10.20'),('18 board screws','#6 × 3/4 in flat head, square drive [7], buy a pack','$8 est.'),('Two gate kits','Each kit below, including a lock pin [8]','$8 est. total'),('Cut and print','Store cut $5 and printer power $2, both estimates','$7 est.')]
 for i,v in enumerate(items):row(457-35*i,*v)
 text(36,212,'Each gate kit',17,blue)
 para(36,189,'1 pan-head M4 × 35 mm bolt, 1 M4 hex nut, 1 thin M4 washer and 1 M4 × 20 mm pan-head screw as a removable pin. Choose a 0.7 mm thread pitch. No glue or double-sided tape.',715,14)
@@ -222,17 +178,17 @@ text(36,57,'Already have the equipment? Use the shopping total on the previous p
 end()
 cards('Make the pieces',[
 ('One material for the entire print','Use 1.75 mm Bambu Lab PLA Basic or PETG HF. PLA Basic is the easier first build. For PETG HF, follow the spool instructions. Bambu specifies 65 °C for 8 hours in a blast dryer [4].'),
-('Open one STL at a time','Use your printer and filament profiles. Import in mm at 100%. Keep the supplied rotations and drop each model to the bed. Frame length must read 174 mm. Never shrink it to fit.'),
-('Start with the gauge','Try a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 3 top and bottom layers, 12% infill and supports off. Use 2 walls on the roof and windshields. Inspect the thin cap floors in the layer preview.'),
-('Use the checklist','Run the fit check in step 1 before printing the rest. Check the slicer total against your spool. Print two beams and both end covers first. Save the two middle covers and last beams until the float test.')])
-for ix,parts in enumerate([list(bom)[:11],list(bom)[11:]]):
+('Open one STL at a time','Use your printer and filament profiles. Import in mm at 100%. Keep the supplied rotations and drop each model to the bed. Shell height must read 174 mm. Never shrink it to fit.'),
+('Tall parts need a firm start','Print the shell nose-down, beams and shoe on end, and the deck and doors flat. Add a 6–8 mm outer brim to tall parts. Use a clean plate. Slow the tall prints and check the first layers with an adult.'),
+('Use one colour','Start with a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 3 top and bottom layers and 10% infill. Preview the magnet tunnels. Print just two beams for the first test. Trim the brims after cooling.')])
+for ix,parts in enumerate([list(bom)]):
     bar('Print checklist   /   '+str(ix+1),'Find the matching shapes')
     for i,k in enumerate(parts):
         x=33+i%4*183;y=345-i//4*139
         rect(x,y,174,131,pale,9);rect(x+4,y+33,166,94,white,6)
         pic('art/part-'+k+'.png',x+9,y+36,155,89)
         text(x+9,y+11,str(bom[k])+' ×  '+k,14,ink,'B',154)
-    text(36,46,'Choose one style only. The gauge is for practice. The two end caps are reused on the full line.',13,teal)
+    text(36,46,'22 prints with people and baskets. Only five printed pieces make the train itself.',13,teal)
     end()
 bar('Magnets   /   adult','Match the marked faces')
 para(36,462,'Buy one CHUNNIAO 10 ft flexible maglev strip [1]. It is 12.7 mm wide and 3.048 mm thick. One face is north and the other south. Ordinary fridge tape may have alternating poles.',713,16)
@@ -244,15 +200,15 @@ for i,t in enumerate(['TRAIN PAD','TRACK STRIP']):
 arrow(95,333,95,305);arrow(300,307,300,334)
 text(372,365,'Mark A along one whole face.',18,blue)
 para(372,338,'Cut one small sample. Hold it over the roll with A facing A. Feel a push? Good. If the faces stick, stop. Recheck the poles.',367,15)
-for i,v in enumerate([('4 × 48 mm','Car magnets. Put A down against each tray floor.'),('2 × 296 mm','Temporary test rails. Put A up.'),('2 × 596 mm','Full-length rails. Put A up. Keep each rail continuous.')]):row(215-35*i,*v)
-para(36,103,'Cut squarely and measure each piece. Use 1,976 mm total plus a short gauge sample from the 3,048 mm roll. Channels are 13.2 mm wide × 3.4 mm deep. If the actual stock buckles or stands proud, stop. Never force the covers.',710,14)
+for i,v in enumerate([('2 × 132 mm','Car magnets. Put A down inside the shoe.'),('2 × 296 mm','Temporary test rails. Put A up.'),('2 × 596 mm','Full-length rails. Put A up. Keep each rail continuous.')]):row(215-35*i,*v)
+para(36,103,'Cut squarely and measure each piece. Use 2,048 mm total plus a short fit sample from the 3,048 mm roll. Channels are 13.4 mm wide × 3.4 mm deep. If the actual stock buckles or stands proud, stop. Never force the covers.',710,14)
 end()
-for n in range(1,18):build(n)
+for n in range(1,8):build(n)
 cards('Four corners, one test',[
 ('Keep the short line still','An adult must hold both beams flush or temporarily mount them in the middle two board positions. Keep fingers clear of the approaching car. Never let the train run off the end.'),
-('Measure the space under each case','Try thin paper shims at all four magnet pads. Aim for 1–3 mm of free space, within 0.5 mm of each other, and at least 1 mm below the beam lip above both keepers. Record the mass and gaps.'),
-('If one side drags','Remove the cargo, check that A faces A, and check that all strips lie flat. Compare the four pad lengths. Check for rubbing screws, rough seams and a twisted frame. Never add loose magnets.'),
-('Stop if it will not float','A 150 g train at an assumed 160 mT gives about 1.6 mm in the ideal model. The vendor does not provide a lift curve. If it stays on the covers or keepers, stop and check the magnet grade before continuing.')],'Adult test')
+('Measure the space under the shoe','Try thin paper shims at both ends of each strip. Aim for 0.5–2 mm of free space, within 0.5 mm of each other, and at least 1 mm below the beam lip above both keepers. Record the mass and gaps.'),
+('If one side drags','Remove the cargo, check that A faces A, and check that all strips lie flat. Compare the two strip lengths. Check for rubbing screws, rough seams and a twisted frame. Never add loose magnets.'),
+('Stop if it will not float','A 185 g train at an assumed 160 mT gives about 0.9 mm in the ideal model. The vendor does not provide a lift curve. If it touches the beam or hooks, stop and check the magnet grade before continuing.')],'Adult test')
 cards('Mark the baseboard',[
 ('Get a flat panel cut to 720 × 260 mm','Use 12–13 mm thickness. The next three pages are full-size marking strips. Print those pages on US Letter landscape at 100% or Actual Size. Check the 50 mm bar with a ruler.'),
 ('Work on the top face','Trim the three rectangles. Align A, B and C from left to right with the arrows facing the platform side. Align the bottom edge 50 mm above the front edge of the board. Widths are 230, 260 and 230 mm.'),
@@ -279,20 +235,20 @@ for i,(lo,hi) in enumerate([(-360,-130),(-130,130),(130,360)]):
     arrow(xx+w/2+95,yy+30,xx+w/2+95,yy+7)
     text(35,50,'Trim the rectangle. Place this edge 50 mm from the front edge of the board.',13)
     end()
-cards('Swap the test rails',[
-('Unload the train','An adult slides the car off the short line and takes out the 12 cap screws. Save them. Remove both 296 mm strips and put them away with the offcuts.'),
-('Line up four tracks','Set all beams wide side up, touching end to end. Use a straightedge on the flange. Install eight board screws from underneath using the T marks. Check the seams with a fingertip.'),
-('Get the two long strips','Lay both 596 mm strips across all four pieces. Centre them along the track. Leave 2 mm at each end. Both marked faces point up. The two rail centres are 46 mm apart.'),
-('Sort the four covers','The two covers with end walls belong at the outside ends. Turn their closed ends away from each other. The other two covers are open at both ends.')])
-for n in range(18,22):build(n)
+cards('Connect all four beams',[
+('Save the short strips','An adult removes the train and pulls the two 296 mm strips out of the test beams. Store them away from children. Check both new beams for burrs.'),
+('Thread both 596 mm magnets','Feed the strips through the beams one at a time, marked A faces up. Keep them straight and level. Bring the four beams together. Leave 2 mm of empty tunnel at each end.'),
+('Fix the beams to the board','Match the T marks. Keep the beam edges flush against a straightedge. Drive eight board screws up into the feet, two per beam. Do not drill through a magnet.'),
+('The buffers close the tunnels','Leave an end open for the train until step 9. The low wings on both buffers must block both tunnels before use. Keep the magnets supervised until the stops are secure.')])
+for n in range(8,11):build(n)
 cards('First trip to the station',[
 ('01     Check before each trip','Adult checks the screw heads, enclosed magnets, free-moving lever and both buffers. Stop if a part is loose, cracked or rubbing. Never play with loose magnets or small fasteners.'),
-('02     All aboard','Set the left gate across the track. Slide both doors apart at the platform. Pass the little people through the doors. An adult can lift the roof by removing its four screws for easy access.'),
+('02     All aboard','Set the left gate across the track. Slide the platform door using the window. Lift the whole shell to seat the people. Lower it over the doors and check the four tabs.'),
 ('03     Push and reverse','Close the doors. Give a gentle push to the right. The closed gate catches the nose. Push left to return. Open one gate to try the backup buffer, then move clear before closing it.'),
 ('04     Try an experiment','Measure the gap with two passengers, then four. Keep riders in opposite pairs. Which gap is bigger? Try the same loads in the simulator and compare your measurements.')],'Oliver + adult')
 bar('Adult reference','Parts audit and sources')
-text(36,467,'Small screws   /   66 installed',17,blue)
-para(36,445,'8 cabin and pad trays  •  6 keepers  •  4 noses  •  8 door rims  •  8 walls  •  4 windshields  •  4 roof  •  24 track caps. Reuse 12 from the short test. Board screws are separate. Confirm self-tapping threads, 6 mm under the head, head diameter at most 4 mm and height at most 1.8 mm.',713,14)
+text(36,467,'Fastener count   /   one complete railway',17,blue)
+para(36,445,'4 M2 screws in the train, 18 board screws and 2 gate kits. No loose roof, guide rails or track covers. Use self-tapping screws with 6 mm under the head. Check all screws are snug. The removable shell is gravity-seated. Support the underside when handling.',713,14)
 for i,(label,url) in enumerate(sources):
     y=350-i*26
     text(38,y,'[%d]'%(i+1),13,ink)

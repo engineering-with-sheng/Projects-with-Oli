@@ -4,25 +4,25 @@
 
 ## Force and moment balance
 
-Four equal pads act at x = ±34 mm and y = ±23 mm. For a centred load the opposing moments cancel. A lower corner has a smaller gap, which increases its upward force. Both pitch and roll have restoring moments in this model. The magnetic field alone cannot be relied on to centre the train laterally. If it drifts, one skirt supplies a reaction force. Long skirts also constrain yaw. Keeper lips overlap the flange by 6.8 mm per side and arrest excessive rise or tipping. Side contact can add drag.
+Two 132 mm car strips sit 23 mm either side of the centreline. With a centred load the two sides share the weight. For the pitch check, each strip is approximated by two equal halves acting at an effective arm of 38 mm (132 divided by the square root of 12). The shoe guides provide lateral reactions. Their 2.8 mm return lips run beneath the beam. Contact can add drag. The animation assumes level attitude and no guide friction beyond the illustrative horizontal drag.
 
-The simulation integrates the vertical force between uniform magnetic pole sheets across the strip width, treating the rail as infinitely long. For width w, face spacing d and lateral offset u, define F(x) = x atan(x/d) − d ln(1 + (x/d)²)/2 and S(d) = F(u+w) + F(u−w) − 2F(u). Four pads of length L give total lift
+The simulation integrates the vertical force between uniform magnetic pole sheets across the strip width, treating the rail as infinitely long. For width w, face spacing d and lateral offset u, define F(x) = x atan(x/d) − d ln(1 + (x/d)²)/2 and S(d) = F(u+w) + F(u−w) − 2F(u). Two strips of length L give total lift
 
-    4 L Br² [S(g) − 2 S(g+t) + S(g+2t)] / (2 π μ₀)
+    2 L Br² [S(g) − 2 S(g+t) + S(g+2t)] / (2 π μ₀)
 
-Use SI units. Thickness t = 3.048 mm, width w = 12.7 mm and length L = 48 mm. The assumed effective remanence Br = 0.16 T needs calibration. The supplier gives dimensions and polarity, but no load-versus-gap measurements.
+Use SI units. Thickness t = 3.048 mm, width w = 12.7 mm and length L = 132 mm. The assumed effective remanence Br = 0.16 T needs calibration. The supplier gives dimensions and polarity, but no load-versus-gap measurements.
 
-The rail and pad cases each add 4 mm including their 0.6 mm skins. If the opposing strips sit against their backings, the face separation equals the measured **air clearance between covers plus 1.904 mm**. The frame underside floats at 26 mm plus that clearance. The keeper tops sit 17 mm below the frame, so their clearance under the flange is 5 mm minus the air gap. The static model clips at contact in either direction.
+Each 3.4 mm channel has an integral 1.2 mm barrier. With both 3.048 mm magnets against their backing surfaces, pole gap is air clearance plus 3.104 mm. The shoe bottom is at 22.6 mm plus clearance. Its deck is 4.6 mm higher. The top of each keeper is 18 mm below deck, allowing 4.8 mm vertical travel before contact.
 
-| Total mass | Weight | Ideal lift per pad | Air between covers |
-|---|---:|---:|---:|
-| 135 g | 1.324 N | 0.331 N | 2.07 mm |
-| 150 g | 1.471 N | 0.368 N | 1.60 mm |
-| 155 g | 1.521 N | 0.380 N | 1.45 mm |
-| 170 g | 1.668 N | 0.417 N | 1.07 mm |
+| Assumed total mass | Ideal air gap at 160 mT |
+|---|---:|
+| 165 g | 1.42 mm |
+| 185 g | 0.88 mm |
+| 193 g | 0.69 mm |
+| 205 g | 0.42 mm |
 
-Use the scale reading for the actual build. The simulator starts with 150 g for Curved and 135 g for Sharp. These are illustrative. The ideal calculation ignores cross-rail fields, impact, friction and end effects. The car is constrained level in the animation. Run node check.mjs to test the sign of small-angle restoring moments for ±0.01 radians at the four masses, centred and displaced 0.6 mm, with an assumed centre of gravity 25 mm above the lift plane. This does not guarantee stability under dynamic or off-centre loads.
+These masses and magnet strength are estimates. Weigh the printed assembly and enter its actual mass. The supplier gives no lift curve. The model ignores cross-rail fields, impacts and end effects. Run node check.mjs to verify small-angle restoring moments at four loads and two lateral offsets. Friction and uneven loading can still cause drag and tilt.
 
-## Four-corner test
+## Test first
 
-Use paper shims of measured thickness at the four corners while an adult holds the two-beam line level. Target 1–3 mm air clearance with no more than 0.5 mm difference and at least 1 mm of space at the keepers. Check with and without cargo. Stop if the cases or keepers rub. Check polarity, flatness, screw projection, actual magnet size and load distribution. A material with inadequate lift needs re-evaluation before extending the line.
+An adult should check both ends of each strip with paper shims on a two-beam test track. Aim for 0.5–2 mm free air and no more than 0.5 mm difference across corners. Check that neither hook rides on the flange. Remove cargo and recheck polarity and flatness if necessary. Do not proceed with the full build if the shoe drags or the shell unseats.

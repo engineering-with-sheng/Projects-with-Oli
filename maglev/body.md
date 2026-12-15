@@ -1,24 +1,28 @@
-# Body workshop
+# Five printed pieces, one train
 
-[Build book](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-Express.pdf) · [STL download](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-STLs.zip) · [Interactive exploded view](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/)
+[Illustrated build book](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-Express.pdf) · [Print files](https://engineering-with-sheng.github.io/Projects-with-Oli/oliver/Oliver-STLs.zip) · [Rotate the assembly](https://engineering-with-sheng.github.io/Projects-with-Oli/maglev/)
 
-![Separated panels](exploded.png)
+![One shell, two doors, one deck and one shoe](exploded.png)
 
-Pick **Curved** for cubic Bézier nose profiles, elliptical roof shoulders and rounded windows. Pick **Sharp** for the angular alternative. Print one frame, two noses, two walls, two windshields and one roof from the selected folder. All other components are shared. See the [print counts](PRINT.txt). The illustrated book uses the curved version for both sets of steps.
+Print **Shared** plus either **Curved** or **Sharp**. The only difference between versions is shell.stl. Both include the roof, windshields, sides and noses in one continuous print. Curved has a crowned roof and curved shoulders. Sharp has straight side tapers and faceted shoulders.
 
-The cabin itself clamps four enclosed magnet trays to the frame. Each wall includes a pair of slider guides. The front rim holds the door leaves captive. The roof is independently removable. These features replace eight loose washers, two brackets and two separate door spacers. No glue, adhesive tape or soldering is needed.
-
-| Connection | M2 × 6 mm self-tapping screws | Direction |
+| Print | Copies | Design |
 |---|---:|---|
-| Cabin, frame and four trays | 8 | From above through cabin ears |
-| Keeper lips | 6 | From below into the skirt posts |
-| Nose bases | 4 | From below through the frame |
-| Door bezels | 8 | Outside into wall guides |
-| Walls | 8 | Outside into nose posts |
-| Windshields | 4 | Perpendicular to the sloping beds |
-| Roof | 4 | Down into the tall corner posts |
-| Track covers | 24 | Six per section, reusing the twelve from testing |
+| Shell | 1 | Nominal 3 mm side and roof offsets, four registration slots, no roof fasteners |
+| Deck | 1 | 2.8 mm floor, seats, basket wells, door guides, nose grilles and four tapered locating tabs |
+| Door | 2 | Two identical 3.2 mm panels with finger openings |
+| Shoe | 1 | 2.8 mm side guides and hooks plus two integral magnet beds |
 
-![Four passengers and two baskets](interior.png)
+Four M2 × 6 mm self-tapping screws run down from the seat deck into the shoe. The shell rests on the deck and lifts vertically. It is gravity-seated, so pick the train up from below. The four figures and two baskets are optional.
 
-An adult should test the pilot holes and turn the screws by hand. Never use a stripped or cracked magnet enclosure. Centre the cargo and seat figures in diagonal pairs. Remove only the four roof screws for access. Start reused threads gently by turning backwards to locate the old thread. Stop if the fasteners no longer hold.
+## Print and test
+
+Keep the supplied orientations. The 174 mm shell prints nose-down. The 142 mm shoe and 150 mm beams also print upright on their ends. Use a clean, level bed and a 6–8 mm outer brim on tall parts. The 174 mm deck prints flat. Check bed size and height separately. Preview at 100% scale, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 3 top and bottom layers, 10% infill. Use the matching Bambu PLA Basic or PETG HF preset. Slow down tall parts and watch adhesion. Actual printer and material behaviour varies.
+
+The narrowest magnet barriers are supported 1.2 mm skins across the 13.4 mm channels. They preserve lift clearance and are integral to the larger parts. Inspect the slicer preview for continuous lines and reject cracks, incomplete walls or protruding screws. No loose magnet should ever be accessible in the finished build.
+
+1. An adult lays two 132 mm strips A down in the shoe pockets. Centre them against the square ends. Put the deck over them and tighten four screws gently by hand.
+2. Stand one door on each side between the posts with its finger opening high. Place passengers and baskets. Match the shell slots to the deck tabs and lower vertically. Slide each door by its window.
+3. Try the short track in the manual before printing the last beams. Adult must account for both temporary magnets. Use the full rails and close both ends with the correctly handed buffers for operation.
+
+![Seats and removable baskets](interior.png)
