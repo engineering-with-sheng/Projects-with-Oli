@@ -137,7 +137,7 @@ async function start(){
   function reset(){
     x=-172;v=0;exploded=aboard=cut=inside=open=loaded=false;travel=0;follow=true
     for(const g of gates){g.open=false;g.t=0}
-    el('load').value=0;el('br').value=160;el('mass').value=(petg()?[197.63,196.08]:[201.43,199.84])[el('style').selectedIndex];el('poles').selectedIndex=0;view()
+    el('load').value=0;el('br').value=160;el('mass').value=(petg()?[198.07,196.52]:[201.88,200.29])[el('style').selectedIndex];el('poles').selectedIndex=0;view()
   }
   el('style').onchange=()=>{
     shell.geometry=el('style').selectedIndex?sharp:round

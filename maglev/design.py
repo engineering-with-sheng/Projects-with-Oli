@@ -37,7 +37,7 @@ save('track',endprint(track,150))
 shoe=box(-71,-35.4,-4.6,142,70.8,4.6)
 # End-mounted printed wheels on nylon M3 screws. Ramp into the central keeper.
 for side in (-1,1):
-    hook=box(-53,32.6,-20.8,106,2.8,18)+box(-53,25,-20.8,106,10.4,2.8)
+    hook=box(-53,33,-20.8,106,2.8,18)+box(-53,25,-20.8,106,10.8,2.8)
     hook = hook ^ hull([(x,y,z) for x,z in [(-53,0),(53,0),(53,-22),(-31,-22)] for y in (24,36)])
     shoe += hook if side>0 else hook.mirror((0,1,0))
     for x in (-60,60):
@@ -47,15 +47,33 @@ for side in (-1,1):
 for y in (-23,0,23):
     # The far end of each open pocket ramps up at 45 degrees.
     shoe-=hull([(x,yy,z) for x,z in ([(-68,-3.4),(65,-3.4),(69.4,1),(-68,1)] if y else [(-36,-3.4),(35,-3.4),(39.4,1),(-36,1)]) for yy in (y-6.7,y+6.7)])
-    for x in (-52,52):shoe-=diamond(x,side*13.4,.85)
+for side in (-1,1):
+    for x in (-52,52):
+        shoe-=diamond(x,side*13.4,.85)
+        assert (shoe^hole(x,side*13.4,.8)).volume()<1e-6
 save('shoe',endprint(shoe,142))
 rollers=M()
 for radius,name in [(4.5,'roller'),(4.35,'roller-loose'),(4.6,'roller-close')]:
-    wheel=M.cylinder(8,radius,quality=64)-bore(0,0,1.65)
+    # Circumscribe the 3.30 mm finished bore so facets never cut into the fit.
+    wheel=M.cylinder(8,radius,quality=64)-bore(0,0,1.65/np.cos(np.pi/48))
     save(name,wheel)
+    # M3 major-diameter envelope and pan head. Wheel floats 0.20 mm axially.
+    axle=M.cylinder(12,1.5,quality=64).translate((0,0,-12.8))
+    head=M.cylinder(2.5,3,quality=64).translate((0,0,-15.3))
+    for z in (-12.8,-12.7,-12.6):
+        for off in (-.15,0,.15):
+            assert (wheel.translate((0,off,z))^(axle+head)).volume()<1e-6
+    # Include side play on a slightly undersize (2.8 mm) threaded axle.
+    max_drift=36.75-radius-32+.25+.01
+    assert 1-max_drift>=.3
+    for direction in (-1,1):
+        assert (shoe.translate((0,direction*max_drift,28.2))^track).volume()<1e-6
     for x in (-60,60):
         for side in (-1,1):
             w=wheel.translate((x,side*36.75,-12.7))
+            assert (shoe^head.translate((x,side*36.75,0))).volume()<1e-6
+            for dz in (-.1,.1):
+                assert (shoe^w.translate((0,.25*side,dz))).volume()<1e-6
             assert (w^shoe).volume()<1e-6
             if name=='roller':rollers+=w
 for air in (0,.5,1,2,4.8):
