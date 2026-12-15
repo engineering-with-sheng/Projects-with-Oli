@@ -4,7 +4,9 @@
 import * as T from 'three'
 import {STLLoader} from 'three/addons/loaders/STLLoader.js'
 import {balance} from '../../maglev/physics.mjs'
-const files=import.meta.glob(['../../maglev/*.stl','!**/roller-*.stl'],{query:'?url',import:'default',eager:true})
+import shellView from './shell-view.stl?url'
+// The printable shell is 1 MB, so the pages draw the light copy that design.py writes.
+const files={'shell.stl':shellView,...import.meta.glob(['../../maglev/*.stl','!../../maglev/shell.stl','!../../maglev/roller-*.stl'],{query:'?url',import:'default',eager:true})}
 
 export const LOOP=26
 const canvas=document.querySelector('canvas')

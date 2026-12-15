@@ -159,6 +159,12 @@ for x in (-38,27):
 for x in (-42,42):
     for y in (-33.25,33.25):body-=lug(x,y,.35)
 save('shell',endprint(body,174))
+if not sharp:
+    # Display copy for the web pages, within 0.1 mm of the print. Never print this one.
+    light=endprint(body,174).simplify(.1).to_mesh()
+    light=trimesh.Trimesh(light.vert_properties[:,:3],light.tri_verts)
+    assert light.is_volume and light.body_count==1
+    light.export(Path(__file__).parent/'../robot-sim/maglev/shell-view.stl')
 for dz in (.5,2,4,8,12,20):
     assert (body.translate((0,0,dz))^deck).volume()<1e-5
 assert (body^deck).volume()<1e-5
